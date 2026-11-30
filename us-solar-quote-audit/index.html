@@ -1,0 +1,924 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SolarQuoteAudit US – Independent Solar, Battery &amp; Heat Pump Quote Check (2026)</title>
+  <meta name="description" content="Audit your US solar, battery, or heat pump quote PDF in ~15 minutes. Check 2026 $/W benchmarks, hidden loan dealer fees, lease escalators, Section 25D vs. 48E rules, and get 5 negotiation questions." />
+
+  <!-- Inter Font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Clean custom range sliders for desktop & touch */
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      height: 8px;
+      border-radius: 9999px;
+      background: #e2e8f0;
+      outline: none;
+    }
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 22px;
+      height: 22px;
+      border-radius: 9999px;
+      background: #059669;
+      border: 3px solid #ffffff;
+      box-shadow: 0 2px 8px rgba(5, 150, 105, 0.35);
+      cursor: pointer;
+      transition: transform 0.15s ease;
+    }
+    input[type="range"]::-webkit-slider-thumb:hover {
+      transform: scale(1.1);
+    }
+    input[type="range"]::-moz-range-thumb {
+      width: 22px;
+      height: 22px;
+      border-radius: 9999px;
+      background: #059669;
+      border: 3px solid #ffffff;
+      box-shadow: 0 2px 8px rgba(5, 150, 105, 0.35);
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 font-sans antialiased selection:bg-emerald-100 selection:text-emerald-900">
+
+  <!-- ==================== NAVIGATION ==================== -->
+  <header class="sticky top-0 z-40 bg-white/85 backdrop-blur-md border-b border-slate-200/80">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+      <!-- Logo -->
+      <a href="#" class="flex items-center gap-2.5 group">
+        <div class="w-9 h-9 rounded-xl bg-slate-900 flex items-center justify-center shadow-sm group-hover:bg-emerald-600 transition-colors">
+          <svg class="w-5 h-5 text-emerald-400 group-hover:text-white transition-colors" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+          </svg>
+        </div>
+        <div class="leading-tight">
+          <span class="font-extrabold text-slate-900 tracking-tight text-base sm:text-lg block">SolarQuoteAudit <span class="text-emerald-600">US</span></span>
+          <span class="text-[11px] font-medium text-slate-500 hidden sm:block">Independent 2026 Quote Verification</span>
+        </div>
+      </a>
+
+      <!-- Desktop Navigation -->
+      <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-slate-600">
+        <a href="#calculator" class="hover:text-slate-900 transition-colors">Benchmark Calculator</a>
+        <a href="#sample" class="hover:text-slate-900 transition-colors">Sample Report</a>
+        <a href="#how-it-works" class="hover:text-slate-900 transition-colors">How It Works</a>
+        <a href="#faq" class="hover:text-slate-900 transition-colors">FAQ</a>
+      </nav>
+
+      <!-- Header CTA -->
+      <button type="button" onclick="startCheckout()" class="inline-flex items-center gap-2 bg-slate-900 hover:bg-emerald-600 text-white text-sm font-semibold px-4 py-2.5 rounded-xl shadow-sm transition-all cursor-pointer">
+        <span>Audit My Quote</span>
+        <span class="bg-white/15 px-2 py-0.5 rounded-lg text-xs font-bold">$19</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- ==================== HERO SECTION ==================== -->
+  <section class="relative overflow-hidden pt-12 pb-16 sm:pt-20 sm:pb-24">
+    <div class="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-emerald-100/60 via-slate-50 to-slate-50"></div>
+
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 text-center">
+      <!-- 2026 Market Context Pill -->
+      <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white border border-slate-200 shadow-sm text-xs sm:text-sm font-semibold text-slate-700 mb-7">
+        <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+        <span>Updated for 2026 US Market Rules (Cash $/W, Dealer Fees &amp; Section 48E TPO)</span>
+      </div>
+
+      <!-- Main Headline (Clean, no underline under $30,000) -->
+      <h1 class="text-3xl sm:text-5xl lg:text-[54px] font-extrabold tracking-tight text-slate-900 leading-[1.12] max-w-4xl mx-auto">
+        Audit your solar or heat pump quote before you sign a
+        <span class="text-emerald-600">$30,000</span>
+        contract.
+      </h1>
+
+      <p class="mt-6 text-base sm:text-lg text-slate-600 max-w-2xl mx-auto leading-relaxed">
+        Upload your installer's PDF quote. Our automated AI deep-audit compares your price against <strong class="text-slate-800">2026 US $/W benchmarks</strong>, flags hidden loan dealer fees, lease escalators, and missing electrical upgrades, and writes <strong class="text-slate-800">5 sharp negotiation questions</strong> – delivered to your inbox in ~15 minutes.
+      </p>
+
+      <!-- Primary & Secondary CTAs -->
+      <div class="mt-9 flex flex-col sm:flex-row items-center justify-center gap-3.5">
+        <button type="button" onclick="startCheckout()" class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-base px-7 py-4 rounded-2xl shadow-lg shadow-emerald-600/20 transition-all cursor-pointer">
+          <span>Audit My Quote PDF ($19 One-Time)</span>
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+          </svg>
+        </button>
+        <a href="#calculator" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-white hover:bg-slate-100 text-slate-800 font-semibold text-base px-6 py-4 rounded-2xl border border-slate-200 shadow-sm transition-all">
+          <span>Check 2026 Benchmark Free</span>
+        </a>
+      </div>
+
+      <!-- Trust Bar -->
+      <div class="mt-10 pt-8 border-t border-slate-200/80 grid grid-cols-1 sm:grid-cols-3 gap-4 max-w-3xl mx-auto text-sm text-slate-600">
+        <div class="flex items-center justify-center gap-2">
+          <svg class="w-5 h-5 text-emerald-600 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+          </svg>
+          <span>100% Independent · Zero Installer Kickbacks</span>
+        </div>
+        <div class="flex items-center justify-center gap-2">
+          <svg class="w-5 h-5 text-emerald-600 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+          </svg>
+          <span>Full Report in ~15 Min · No Subscription</span>
+        </div>
+        <div class="flex items-center justify-center gap-2">
+          <svg class="w-5 h-5 text-emerald-600 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+          </svg>
+          <span>We Never Sell Your Lead or Phone Number</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== INTERACTIVE 2026 BENCHMARK CALCULATOR ==================== -->
+  <section id="calculator" class="py-12 sm:py-16">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+      <div class="text-center max-w-2xl mx-auto mb-10">
+        <span class="inline-block text-xs font-bold uppercase tracking-wider text-emerald-700 bg-emerald-100 px-3 py-1 rounded-full mb-3">
+          Free 2026 Quick Estimator
+        </span>
+        <h2 class="text-2xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">
+          How does your quote compare to 2026 US averages?
+        </h2>
+        <p class="mt-3 text-slate-600 text-sm sm:text-base">
+          Estimate fair cash pricing for solar (up to <strong>50 kW</strong>), battery storage (up to <strong>100 kWh</strong>), heat pumps, or full home electrification combos.
+        </p>
+      </div>
+
+      <!-- Calculator Card -->
+      <div class="bg-white rounded-3xl border border-slate-200 shadow-xl shadow-slate-200/50 overflow-hidden">
+        <!-- Header Bar: System Tabs & Deal Type -->
+        <div class="bg-slate-900 px-5 sm:px-8 py-4 flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div class="flex flex-wrap bg-slate-800 p-1 rounded-xl gap-1">
+            <button type="button" id="tabSolar" onclick="setSystem('SOLAR')" class="px-3.5 sm:px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all cursor-pointer bg-emerald-600 text-white">
+              Solar &amp; Battery
+            </button>
+            <button type="button" id="tabHvac" onclick="setSystem('HVAC')" class="px-3.5 sm:px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all cursor-pointer text-slate-300 hover:text-white">
+              Heat Pump (HVAC)
+            </button>
+            <button type="button" id="tabCombo" onclick="setSystem('COMBO')" class="px-3.5 sm:px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all cursor-pointer text-slate-300 hover:text-white">
+              Combo: Solar + Heat Pump
+            </button>
+          </div>
+
+          <!-- Purchase Structure Toggle -->
+          <div class="flex items-center gap-2 text-xs">
+            <span class="text-slate-400 hidden sm:inline">Quote Type:</span>
+            <div class="inline-flex bg-slate-800 p-1 rounded-xl">
+              <button type="button" id="dealCash" onclick="setDealType('CASH')" class="px-3 py-1.5 rounded-lg font-semibold transition-all cursor-pointer bg-white text-slate-900">Cash / Loan</button>
+              <button type="button" id="dealTpo" onclick="setDealType('TPO')" class="px-3 py-1.5 rounded-lg font-semibold transition-all cursor-pointer text-slate-300 hover:text-white">Lease / PPA / TPO</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Calculator Body -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 divide-y lg:divide-y-0 lg:divide-x divide-slate-200">
+          <!-- Left Column: Controls -->
+          <div class="lg:col-span-7 p-6 sm:p-8 space-y-7">
+
+            <!-- Solar & Battery Controls -->
+            <div id="solarControls" class="space-y-7">
+              <div id="comboSolarHeader" class="hidden text-xs font-bold uppercase tracking-wider text-emerald-700 bg-emerald-50 border border-emerald-100 px-3 py-1.5 rounded-lg">
+                1. Solar Array &amp; Battery Storage
+              </div>
+
+              <!-- Solar Size up to 50 kW -->
+              <div>
+                <div class="flex items-center justify-between mb-2">
+                  <label for="pvKw" class="text-sm font-semibold text-slate-800">Solar System Size (DC)</label>
+                  <span class="text-base font-extrabold text-emerald-700 bg-emerald-50 px-3 py-1 rounded-lg"><span id="pvKwVal">8</span> kW</span>
+                </div>
+                <input id="pvKw" type="range" min="4" max="50" step="1" value="8" oninput="updateCalc()" class="w-full" />
+                <div class="flex justify-between text-xs text-slate-400 mt-1.5">
+                  <span>4 kW</span>
+                  <span>15 kW</span>
+                  <span>30 kW</span>
+                  <span>50 kW</span>
+                </div>
+              </div>
+
+              <!-- Battery Storage up to 100 kWh -->
+              <div>
+                <div class="flex items-center justify-between mb-2">
+                  <label for="pvBat" class="text-sm font-semibold text-slate-800">Battery Storage (up to 100 kWh)</label>
+                  <span class="text-base font-extrabold text-emerald-700 bg-emerald-50 px-3 py-1 rounded-lg"><span id="pvBatVal">13.5</span> kWh</span>
+                </div>
+                <input id="pvBat" type="range" min="0" max="100" step="0.5" value="13.5" oninput="updateCalc()" class="w-full" />
+                <div class="flex justify-between text-xs text-slate-400 mt-1.5 mb-3">
+                  <span>0 kWh</span>
+                  <span>25 kWh</span>
+                  <span>50 kWh</span>
+                  <span>75 kWh</span>
+                  <span>100 kWh</span>
+                </div>
+                <!-- Quick Battery Presets (US Popular Sizes) -->
+                <div class="flex flex-wrap gap-2">
+                  <button type="button" data-kwh="0" onclick="setBattery(0)" class="bat-pill px-3 py-1.5 rounded-lg text-xs font-semibold border border-slate-200 hover:border-emerald-500 text-slate-600 transition-colors cursor-pointer">None</button>
+                  <button type="button" data-kwh="13.5" onclick="setBattery(13.5)" class="bat-pill px-3 py-1.5 rounded-lg text-xs font-semibold border border-slate-200 hover:border-emerald-500 text-slate-600 transition-colors cursor-pointer">13.5 kWh (1x PW3)</button>
+                  <button type="button" data-kwh="27" onclick="setBattery(27)" class="bat-pill px-3 py-1.5 rounded-lg text-xs font-semibold border border-slate-200 hover:border-emerald-500 text-slate-600 transition-colors cursor-pointer">27 kWh (2x PW3)</button>
+                  <button type="button" data-kwh="40" onclick="setBattery(40)" class="bat-pill px-3 py-1.5 rounded-lg text-xs font-semibold border border-slate-200 hover:border-emerald-500 text-slate-600 transition-colors cursor-pointer">40 kWh</button>
+                  <button type="button" data-kwh="60" onclick="setBattery(60)" class="bat-pill px-3 py-1.5 rounded-lg text-xs font-semibold border border-slate-200 hover:border-emerald-500 text-slate-600 transition-colors cursor-pointer">60 kWh</button>
+                  <button type="button" data-kwh="80" onclick="setBattery(80)" class="bat-pill px-3 py-1.5 rounded-lg text-xs font-semibold border border-slate-200 hover:border-emerald-500 text-slate-600 transition-colors cursor-pointer">80 kWh</button>
+                  <button type="button" data-kwh="100" onclick="setBattery(100)" class="bat-pill px-3 py-1.5 rounded-lg text-xs font-semibold border border-slate-200 hover:border-emerald-500 text-slate-600 transition-colors cursor-pointer">100 kWh</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Heat Pump (HVAC) Controls -->
+            <div id="hvacControls" class="hidden space-y-7">
+              <div id="comboHvacHeader" class="hidden text-xs font-bold uppercase tracking-wider text-emerald-700 bg-emerald-50 border border-emerald-100 px-3 py-1.5 rounded-lg mt-2">
+                2. Heat Pump (HVAC) System
+              </div>
+
+              <div>
+                <div class="flex items-center justify-between mb-2">
+                  <label for="homeSqft" class="text-sm font-semibold text-slate-800">Conditioned Home Area</label>
+                  <span class="text-base font-extrabold text-emerald-700 bg-emerald-50 px-3 py-1 rounded-lg"><span id="homeSqftVal">2,200</span> sq ft</span>
+                </div>
+                <input id="homeSqft" type="range" min="1000" max="5000" step="100" value="2200" oninput="updateCalc()" class="w-full" />
+                <div class="flex justify-between text-xs text-slate-400 mt-1.5">
+                  <span>1,000 sq ft</span>
+                  <span>2,500 sq ft</span>
+                  <span>3,800 sq ft</span>
+                  <span>5,000 sq ft</span>
+                </div>
+              </div>
+
+              <div>
+                <label class="text-sm font-semibold text-slate-800 block mb-2.5">System Configuration</label>
+                <div class="grid grid-cols-2 gap-3">
+                  <button type="button" id="hvacDucted" onclick="setHvacType('ducted')" class="p-3 rounded-xl border-2 border-emerald-600 bg-emerald-50 text-emerald-900 font-semibold text-sm text-left cursor-pointer">
+                    Central Ducted
+                    <span class="block text-xs font-normal text-emerald-700 mt-0.5">Replaces existing furnace/AC</span>
+                  </button>
+                  <button type="button" id="hvacMini" onclick="setHvacType('minisplit')" class="p-3 rounded-xl border-2 border-slate-200 bg-white text-slate-700 font-semibold text-sm text-left cursor-pointer">
+                    Multi-Zone Mini-Split
+                    <span class="block text-xs font-normal text-slate-500 mt-0.5">Ductless heads (3–5 zones)</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Common US Quote Red Flags -->
+            <div class="pt-4 border-t border-slate-100">
+              <p class="text-sm font-semibold text-slate-800 mb-3">
+                Do any of these common 2026 red flags appear in your quote?
+              </p>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <label class="flex items-start gap-3 p-3.5 rounded-xl border border-slate-200 hover:border-emerald-300 bg-slate-50/70 cursor-pointer transition-colors">
+                  <input type="checkbox" id="chkTrap1" onchange="updateCalc()" checked class="mt-0.5 w-4 h-4 rounded accent-emerald-600" />
+                  <span class="text-xs sm:text-sm text-slate-700 leading-snug">
+                    <strong>Low-APR Loan / Dealer Fees</strong> (often hides 20–35% markup in principal)
+                  </span>
+                </label>
+                <label class="flex items-start gap-3 p-3.5 rounded-xl border border-slate-200 hover:border-emerald-300 bg-slate-50/70 cursor-pointer transition-colors">
+                  <input type="checkbox" id="chkTrap2" onchange="updateCalc()" checked class="mt-0.5 w-4 h-4 rounded accent-emerald-600" />
+                  <span class="text-xs sm:text-sm text-slate-700 leading-snug">
+                    <strong>Main Panel Upgrade (MPU)</strong> excluded or listed as "if needed"
+                  </span>
+                </label>
+                <label class="flex items-start gap-3 p-3.5 rounded-xl border border-slate-200 hover:border-emerald-300 bg-slate-50/70 cursor-pointer transition-colors">
+                  <input type="checkbox" id="chkTrap3" onchange="updateCalc()" class="mt-0.5 w-4 h-4 rounded accent-emerald-600" />
+                  <span class="text-xs sm:text-sm text-slate-700 leading-snug">
+                    <strong>Lease/PPA Annual Escalator</strong> (2.9%–3.9%/yr compounding)
+                  </span>
+                </label>
+                <label class="flex items-start gap-3 p-3.5 rounded-xl border border-slate-200 hover:border-emerald-300 bg-slate-50/70 cursor-pointer transition-colors">
+                  <input type="checkbox" id="chkTrap4" onchange="updateCalc()" class="mt-0.5 w-4 h-4 rounded accent-emerald-600" />
+                  <span class="text-xs sm:text-sm text-slate-700 leading-snug">
+                    <strong>30% Federal Credit claimed</strong> on a 2026 Cash/Loan purchase (25D ended)
+                  </span>
+                </label>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Column: Live Estimate -->
+          <div class="lg:col-span-5 p-6 sm:p-8 bg-slate-50/80 flex flex-col justify-between">
+            <div>
+              <div class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-1" id="calcHeaderLabel">
+                2026 US Fair Cash Benchmark
+              </div>
+              <div id="calcRange" class="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">
+                $33,500 – $43,000
+              </div>
+              <p id="calcSub" class="text-xs text-slate-500 mt-1.5 leading-relaxed">
+                Estimated 2026 installed range ($2.70–$3.36/W solar + battery) before state/utility rebates.
+              </p>
+
+              <!-- 2026 Tax Credit Note Box -->
+              <div id="taxNoteBox" class="mt-4 p-3.5 rounded-xl bg-blue-50 border border-blue-200/80 text-xs text-blue-900 leading-relaxed">
+                <strong>2026 Rule Check:</strong> Direct homeowner Section 25D federal tax credits expired after Dec 31, 2025. Verify your cash/loan quote is not still advertising a 30% homeowner credit.
+              </div>
+
+              <!-- Risk Box -->
+              <div class="mt-4 p-4 rounded-2xl bg-amber-50 border border-amber-200/80">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="text-xs font-bold uppercase tracking-wide text-amber-800">Potential Hidden Exposure</span>
+                  <span id="calcRisk" class="text-base font-extrabold text-amber-900">~$7,500 – $14,500</span>
+                </div>
+                <p class="text-xs text-amber-800/90 mt-1.5 leading-relaxed">
+                  Loan origination dealer fees, excluded 200A panel upgrades, and escalating lease clauses are the #1 sources of overpayment in US quotes.
+                </p>
+              </div>
+
+              <!-- What Full Audit Checks -->
+              <ul class="mt-6 space-y-2.5 text-sm text-slate-700">
+                <li class="flex items-start gap-2.5">
+                  <span class="text-emerald-600 font-bold">✓</span>
+                  <span>True cash $/W math vs. financed &amp; TPO total lifetime cost</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="text-emerald-600 font-bold">✓</span>
+                  <span>Equipment check (inverters, clipping, battery backup scope)</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="text-emerald-600 font-bold">✓</span>
+                  <span>5 copy-paste email questions tailored to your exact PDF</span>
+                </li>
+              </ul>
+            </div>
+
+            <div class="mt-8 pt-6 border-t border-slate-200">
+              <button type="button" onclick="startCheckout()" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-4 px-5 rounded-2xl shadow-md shadow-emerald-600/15 transition-all cursor-pointer">
+                Audit My Quote PDF Now ($19)
+              </button>
+              <p class="text-[11px] text-slate-500 text-center mt-2.5">
+                One-time payment · Secure Stripe checkout (Card, Apple Pay, Google Pay)
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SAMPLE REPORT PREVIEW ==================== -->
+  <section id="sample" class="py-14 sm:py-20 bg-white border-y border-slate-200/80">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+        <!-- Left Description -->
+        <div class="lg:col-span-5 space-y-5">
+          <span class="inline-block text-xs font-bold uppercase tracking-wider text-emerald-700 bg-emerald-100 px-3 py-1 rounded-full">
+            Inside Your Report
+          </span>
+          <h2 class="text-2xl sm:text-4xl font-extrabold text-slate-900 tracking-tight leading-tight">
+            Clear numbers, zero sales pressure – delivered in ~15 minutes.
+          </h2>
+          <p class="text-slate-600 leading-relaxed">
+            Instead of trying to decode 20-page proposals, fine print, and financing disclosures alone, you get a structured email breakdown showing exactly where the quote is fair, where hidden costs sit, and what to ask before signing.
+          </p>
+
+          <div class="space-y-4 pt-2">
+            <div class="flex gap-3.5">
+              <div class="w-9 h-9 rounded-xl bg-emerald-100 text-emerald-700 font-bold flex items-center justify-center shrink-0">1</div>
+              <div>
+                <h3 class="font-bold text-slate-900 text-sm">Traffic-Light Rating &amp; 2026 $/W Benchmark</h3>
+                <p class="text-xs sm:text-sm text-slate-600 mt-0.5">Separates solar array cost from battery adders and compares against 2026 US pricing.</p>
+              </div>
+            </div>
+            <div class="flex gap-3.5">
+              <div class="w-9 h-9 rounded-xl bg-amber-100 text-amber-700 font-bold flex items-center justify-center shrink-0">2</div>
+              <div>
+                <h3 class="font-bold text-slate-900 text-sm">Dealer Fee, Lease &amp; Scope-Gap Radar</h3>
+                <p class="text-xs sm:text-sm text-slate-600 mt-0.5">Flags loan origination markups, Section 25D/48E mismatches, MPU exclusions, and workmanship gaps.</p>
+              </div>
+            </div>
+            <div class="flex gap-3.5">
+              <div class="w-9 h-9 rounded-xl bg-blue-100 text-blue-700 font-bold flex items-center justify-center shrink-0">3</div>
+              <div>
+                <h3 class="font-bold text-slate-900 text-sm">5 Copy-Paste Installer Questions</h3>
+                <p class="text-xs sm:text-sm text-slate-600 mt-0.5">Polite, specific questions referencing the exact line items in your PDF so you negotiate from facts.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Report Mockup -->
+        <div class="lg:col-span-7">
+          <div class="rounded-3xl border border-slate-200 bg-slate-50 p-3 sm:p-5 shadow-xl shadow-slate-200/60">
+            <div class="rounded-2xl overflow-hidden bg-white border border-slate-200">
+              <!-- Report Header -->
+              <div class="bg-slate-900 text-white px-5 py-4">
+                <div class="text-[10px] font-bold tracking-widest text-emerald-400 uppercase">SolarQuoteAudit US · Compact Excerpt</div>
+                <div class="text-base sm:text-lg font-bold mt-0.5">Your Quote Deep-Audit Report (2026)</div>
+                <div class="text-xs text-slate-400 mt-0.5">Proposal_9.6kW_Powerwall3.pdf · California (NEM 3.0)</div>
+              </div>
+
+              <!-- Report Body -->
+              <div class="p-5 space-y-4">
+                <!-- Verdict Box -->
+                <div class="rounded-xl bg-amber-50 border border-amber-300 p-4">
+                  <div class="text-[11px] font-bold uppercase tracking-wide text-amber-800">Rating: YELLOW – Review &amp; Clarify Before Signing</div>
+                  <div class="font-bold text-slate-900 text-sm sm:text-base mt-1">
+                    Quality hardware, but financed price includes an estimated ~26% dealer fee
+                  </div>
+                  <p class="text-xs text-slate-700 mt-1 leading-relaxed">
+                    The 9.6 kW panels and 13.5 kWh battery are well-matched for NEM 3.0 self-consumption, but the 4.99% loan principal appears ~26% above the fair cash equivalent, and the 200A panel upgrade is excluded.
+                  </p>
+                </div>
+
+                <!-- Summary Table -->
+                <div class="rounded-xl border border-slate-200 divide-y divide-slate-100 text-xs sm:text-sm">
+                  <div class="flex justify-between px-3.5 py-2.5">
+                    <span class="text-slate-500">Detected System</span>
+                    <span class="font-semibold text-slate-900">9.6 kW DC + 13.5 kWh Battery</span>
+                  </div>
+                  <div class="flex justify-between px-3.5 py-2.5">
+                    <span class="text-slate-500">Effective Solar Rate</span>
+                    <span class="font-semibold text-slate-900">$4.18/W financed (vs. ~$2.95–$3.35/W cash)</span>
+                  </div>
+                  <div class="flex justify-between px-3.5 py-2.5 bg-emerald-50/80">
+                    <span class="font-semibold text-emerald-800">Estimated Negotiation / Savings Range</span>
+                    <span class="font-extrabold text-emerald-700">~$6,500 – $10,800</span>
+                  </div>
+                </div>
+
+                <!-- Trap Example -->
+                <div class="rounded-xl bg-orange-50 border border-orange-200 p-3.5 text-xs">
+                  <div class="font-bold text-orange-900">Hidden Loan Dealer Fee — Estimated Impact: $8,400+</div>
+                  <div class="text-orange-800 mt-1">Low-APR solar loans frequently embed upfront dealer fees into the loan balance. Request a true cash price quote to compare against a credit union or HELOC.</div>
+                </div>
+
+                <!-- Question Example -->
+                <div class="rounded-xl bg-slate-50 border border-slate-200 p-3.5 text-xs text-slate-700">
+                  <span class="font-bold text-slate-900 block mb-1">Sample Question #1 of 5 (Copy-Paste):</span>
+                  "Could you provide an itemized cash-price version of this exact proposal with zero financing dealer fees, and confirm in writing whether a 200A main panel upgrade is included?"
+                </div>
+
+                <div class="text-[11px] text-slate-500 text-center pt-1">
+                  Your full email report includes the complete 6-row benchmark table, multi-section technical &amp; contract review, every detected cost risk, and all 5 custom negotiation questions.
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 3-STEP PROCESS ==================== -->
+  <section id="how-it-works" class="py-14 sm:py-20">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+      <div class="text-center max-w-2xl mx-auto mb-12">
+        <span class="inline-block text-xs font-bold uppercase tracking-wider text-emerald-700 bg-emerald-100 px-3 py-1 rounded-full mb-3">
+          Simple 3-Step Flow
+        </span>
+        <h2 class="text-2xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">
+          How your quote audit works
+        </h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div class="bg-white rounded-3xl p-7 border border-slate-200 shadow-sm">
+          <div class="w-11 h-11 rounded-2xl bg-slate-900 text-white font-extrabold flex items-center justify-center text-lg mb-5">1</div>
+          <h3 class="font-bold text-lg text-slate-900">Pay securely ($19 once)</h3>
+          <p class="mt-2 text-sm text-slate-600 leading-relaxed">
+            One-time checkout via Stripe with zero recurring fees. You immediately receive a digital receipt by email.
+          </p>
+        </div>
+
+        <div class="bg-white rounded-3xl p-7 border border-slate-200 shadow-sm">
+          <div class="w-11 h-11 rounded-2xl bg-slate-900 text-white font-extrabold flex items-center justify-center text-lg mb-5">2</div>
+          <h3 class="font-bold text-lg text-slate-900">Upload your quote PDF</h3>
+          <p class="mt-2 text-sm text-slate-600 leading-relaxed">
+            Right after checkout you are redirected to our secure upload form. Enter your email, select your state and financing type, and attach the PDF.
+          </p>
+        </div>
+
+        <div class="bg-white rounded-3xl p-7 border border-slate-200 shadow-sm">
+          <div class="w-11 h-11 rounded-2xl bg-emerald-600 text-white font-extrabold flex items-center justify-center text-lg mb-5">3</div>
+          <h3 class="font-bold text-lg text-slate-900">Get your report by email</h3>
+          <p class="mt-2 text-sm text-slate-600 leading-relaxed">
+            Within ~15 minutes, your complete AI audit arrives in your inbox with 2026 $/W benchmarks, cost traps, and 5 copy-paste questions for your installer.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== PRICING CTA BOX ==================== -->
+  <section class="py-12 sm:py-16">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6">
+      <div class="bg-slate-900 text-white rounded-3xl p-7 sm:p-12 shadow-2xl relative overflow-hidden">
+        <div class="pointer-events-none absolute -top-24 -right-24 w-72 h-72 rounded-full bg-emerald-500/20 blur-3xl"></div>
+
+        <div class="relative z-10 grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
+          <div class="md:col-span-7 space-y-4">
+            <span class="inline-block text-xs font-bold uppercase tracking-wider text-emerald-300 bg-emerald-500/15 border border-emerald-400/30 px-3 py-1 rounded-full">
+              Flat One-Time Fee
+            </span>
+            <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight">
+              Spend $19 once. Avoid a $5,000+ mistake.
+            </h2>
+            <ul class="space-y-2.5 text-sm text-slate-300 pt-1">
+              <li class="flex items-center gap-2.5"><span class="text-emerald-400 font-bold">✓</span> Full PDF review (Solar, Batteries up to 100 kWh &amp; Heat Pumps)</li>
+              <li class="flex items-center gap-2.5"><span class="text-emerald-400 font-bold">✓</span> 2026 US $/W benchmarks &amp; Section 25D / 48E rule verification</li>
+              <li class="flex items-center gap-2.5"><span class="text-emerald-400 font-bold">✓</span> Loan dealer fee, lease escalator &amp; MPU scope-gap check</li>
+              <li class="flex items-center gap-2.5"><span class="text-emerald-400 font-bold">✓</span> 5 tailored negotiation questions ready to copy &amp; send</li>
+            </ul>
+          </div>
+
+          <div class="md:col-span-5 bg-white/10 backdrop-blur-sm border border-white/15 rounded-2xl p-6 text-center">
+            <div class="text-xs font-semibold uppercase tracking-wider text-slate-300">One-Time · No Subscription</div>
+            <div class="text-4xl sm:text-5xl font-extrabold text-white mt-2">$19</div>
+            <div class="text-xs text-slate-300 mt-1">USD · Instant automated delivery</div>
+
+            <button type="button" onclick="startCheckout()" class="mt-6 w-full bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold py-4 px-5 rounded-xl shadow-lg transition-all cursor-pointer">
+              Audit My Quote Now
+            </button>
+            <p class="mt-3 text-[11px] text-slate-300 leading-relaxed">
+              Automated AI informational review. By purchasing you agree to our
+              <button type="button" onclick="openModal('terms')" class="underline hover:text-white cursor-pointer">Terms of Service</button> &amp;
+              <button type="button" onclick="openModal('privacy')" class="underline hover:text-white cursor-pointer">Privacy Policy</button>.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== FAQ SECTION ==================== -->
+  <section id="faq" class="py-14 sm:py-20">
+    <div class="max-w-3xl mx-auto px-4 sm:px-6">
+      <div class="text-center mb-10">
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">Frequently Asked Questions</h2>
+      </div>
+
+      <div class="space-y-3">
+        <details class="group bg-white rounded-2xl border border-slate-200 p-5 open:shadow-sm transition-all">
+          <summary class="flex items-center justify-between font-semibold text-slate-900 cursor-pointer list-none">
+            <span>Will you sell my email or share my quote with solar installers?</span>
+            <span class="text-slate-400 group-open:rotate-180 transition-transform">▼</span>
+          </summary>
+          <p class="mt-3 text-sm text-slate-600 leading-relaxed">
+            Never. Unlike free "solar quote comparison" sites that make money by selling your phone number to 10 aggressive call centers, we charge a flat $19 fee so we work only for you. Your PDF is processed automatically solely to generate your report.
+          </p>
+        </details>
+
+        <details class="group bg-white rounded-2xl border border-slate-200 p-5 open:shadow-sm transition-all">
+          <summary class="flex items-center justify-between font-semibold text-slate-900 cursor-pointer list-none">
+            <span>Does this work for Leases, PPAs, Prepaid TPOs, and large 100 kWh battery quotes?</span>
+            <span class="text-slate-400 group-open:rotate-180 transition-transform">▼</span>
+          </summary>
+          <p class="mt-3 text-sm text-slate-600 leading-relaxed">
+            Yes. Our AI audit handles cash quotes, solar loans, leases, PPAs, and prepaid TPO contracts — as well as large residential or off-grid battery setups (up to 100 kWh+) and combined solar + heat pump proposals. It specifically checks 2026 Section 25D vs. Section 48E rules, annual escalators, and buyout clauses.
+          </p>
+        </details>
+
+        <details class="group bg-white rounded-2xl border border-slate-200 p-5 open:shadow-sm transition-all">
+          <summary class="flex items-center justify-between font-semibold text-slate-900 cursor-pointer list-none">
+            <span>Wait — what happened to the 30% Federal Solar Tax Credit in 2026?</span>
+            <span class="text-slate-400 group-open:rotate-180 transition-transform">▼</span>
+          </summary>
+          <p class="mt-3 text-sm text-slate-600 leading-relaxed">
+            Under 2025 federal legislation, the homeowner-claimed Section 25D residential credit ended for systems installed after December 31, 2025. However, commercial / third-party-owned (TPO) leases, PPAs, and prepaid leases can still access Section 48E credits through 2027 (and leased batteries longer). Our audit flags any quote that misstates 2026 credit eligibility.
+          </p>
+        </details>
+
+        <details class="group bg-white rounded-2xl border border-slate-200 p-5 open:shadow-sm transition-all">
+          <summary class="flex items-center justify-between font-semibold text-slate-900 cursor-pointer list-none">
+            <span>Does this replace a licensed electrician, engineer, or attorney?</span>
+            <span class="text-slate-400 group-open:rotate-180 transition-transform">▼</span>
+          </summary>
+          <p class="mt-3 text-sm text-slate-600 leading-relaxed">
+            No. SolarQuoteAudit US provides an automated AI-assisted plausibility and market-benchmark review for educational and informational purposes. Because automated PDF parsing can occasionally misread complex scans, always verify all numbers directly against your original proposal before signing.
+          </p>
+        </details>
+
+        <details class="group bg-white rounded-2xl border border-slate-200 p-5 open:shadow-sm transition-all">
+          <summary class="flex items-center justify-between font-semibold text-slate-900 cursor-pointer list-none">
+            <span>What if my PDF scan is unreadable or fails to process?</span>
+            <span class="text-slate-400 group-open:rotate-180 transition-transform">▼</span>
+          </summary>
+          <p class="mt-3 text-sm text-slate-600 leading-relaxed">
+            Just reply to your report email or contact us within 7 days. If a technical error or unreadable PDF prevented a valid analysis, we will gladly re-run it or issue a full refund.
+          </p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="bg-white border-t border-slate-200 py-10">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col md:flex-row items-center justify-between gap-6 text-sm text-slate-500">
+      <div>
+        <span class="font-bold text-slate-800">SolarQuoteAudit US</span> · Operated by Quadratico
+        <p class="text-xs text-slate-400 mt-1">Independent AI informational tool · Not legal, tax, financial, or licensed engineering advice.</p>
+      </div>
+      <div class="flex flex-wrap items-center justify-center gap-5 font-medium">
+        <button type="button" onclick="openModal('terms')" class="hover:text-slate-900 transition-colors cursor-pointer">Terms of Service</button>
+        <button type="button" onclick="openModal('privacy')" class="hover:text-slate-900 transition-colors cursor-pointer">Privacy Policy</button>
+        <button type="button" onclick="openModal('contact')" class="hover:text-slate-900 transition-colors cursor-pointer">Contact &amp; Operator</button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== LEGAL & NOTICE MODALS ==================== -->
+  <div id="modalBackdrop" onclick="closeModalOnBackdrop(event)" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-2xl w-full max-h-[85vh] flex flex-col shadow-2xl overflow-hidden">
+      <div class="px-6 py-4 border-b border-slate-200 flex items-center justify-between">
+        <h3 id="modalTitle" class="font-extrabold text-lg text-slate-900">Information</h3>
+        <button type="button" onclick="closeModal()" class="w-9 h-9 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-600 font-bold flex items-center justify-center cursor-pointer" aria-label="Close">✕</button>
+      </div>
+      <div id="modalBody" class="p-6 overflow-y-auto text-sm text-slate-600 leading-relaxed space-y-4">
+        <!-- Loaded dynamically -->
+      </div>
+      <div class="px-6 py-4 border-t border-slate-100 bg-slate-50 flex justify-end">
+        <button type="button" onclick="closeModal()" class="px-5 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-sm font-semibold cursor-pointer">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== JAVASCRIPT LOGIC ==================== -->
+  <script>
+    // =========================================================================
+    // 1. STRIPE PAYMENT LINK (Replace with your live $19 USD buy.stripe.com link!)
+    // =========================================================================
+    const STRIPE_CHECKOUT_URL_USD = "https://buy.stripe.com/aFa6oAaahgqQdRK0nT1sQ02";
+
+    // =========================================================================
+    // 2. STATE & 2026 US BENCHMARK PARAMETERS
+    // =========================================================================
+    let currentSystem = 'SOLAR'; // 'SOLAR' | 'HVAC' | 'COMBO'
+    let currentDealType = 'CASH'; // 'CASH' | 'TPO'
+    let currentHvacType = 'ducted'; // 'ducted' | 'minisplit'
+
+    function formatUSD(amount) {
+      const rounded = Math.round(amount / 100) * 100;
+      return '$' + rounded.toLocaleString('en-US');
+    }
+
+    function setSystem(sys) {
+      currentSystem = sys;
+      const showSolar = sys === 'SOLAR' || sys === 'COMBO';
+      const showHvac = sys === 'HVAC' || sys === 'COMBO';
+      const isCombo = sys === 'COMBO';
+
+      document.getElementById('solarControls').classList.toggle('hidden', !showSolar);
+      document.getElementById('hvacControls').classList.toggle('hidden', !showHvac);
+      document.getElementById('comboSolarHeader').classList.toggle('hidden', !isCombo);
+      document.getElementById('comboHvacHeader').classList.toggle('hidden', !isCombo);
+
+      const activeCls = 'px-3.5 sm:px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all cursor-pointer bg-emerald-600 text-white';
+      const idleCls   = 'px-3.5 sm:px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all cursor-pointer text-slate-300 hover:text-white';
+
+      document.getElementById('tabSolar').className = sys === 'SOLAR' ? activeCls : idleCls;
+      document.getElementById('tabHvac').className  = sys === 'HVAC' ? activeCls : idleCls;
+      document.getElementById('tabCombo').className = sys === 'COMBO' ? activeCls : idleCls;
+
+      updateCalc();
+    }
+
+    function setDealType(type) {
+      currentDealType = type;
+      const isCash = type === 'CASH';
+      document.getElementById('dealCash').className = isCash
+        ? 'px-3 py-1.5 rounded-lg font-semibold transition-all cursor-pointer bg-white text-slate-900'
+        : 'px-3 py-1.5 rounded-lg font-semibold transition-all cursor-pointer text-slate-300 hover:text-white';
+      document.getElementById('dealTpo').className = !isCash
+        ? 'px-3 py-1.5 rounded-lg font-semibold transition-all cursor-pointer bg-white text-slate-900'
+        : 'px-3 py-1.5 rounded-lg font-semibold transition-all cursor-pointer text-slate-300 hover:text-white';
+
+      const taxBox = document.getElementById('taxNoteBox');
+      if (isCash) {
+        taxBox.innerHTML = '<strong>2026 Cash / Loan Rule:</strong> The direct homeowner Section 25D 30% credit expired after Dec 31, 2025. Verify your quote is not still advertising a 30% homeowner credit, and watch for hidden 20–35% loan dealer fees.';
+      } else {
+        taxBox.innerHTML = '<strong>2026 Lease / PPA / Prepaid TPO Rule:</strong> Third-party owners may still claim Section 48E business credits (through 2027 for solar; longer for storage) and pass partial savings upfront—watch closely for 2.9%–3.9% annual escalators and buyout terms.';
+      }
+      updateCalc();
+    }
+
+    function setHvacType(type) {
+      currentHvacType = type;
+      const isDucted = type === 'ducted';
+      document.getElementById('hvacDucted').className = isDucted
+        ? 'p-3 rounded-xl border-2 border-emerald-600 bg-emerald-50 text-emerald-900 font-semibold text-sm text-left cursor-pointer'
+        : 'p-3 rounded-xl border-2 border-slate-200 bg-white text-slate-700 font-semibold text-sm text-left cursor-pointer';
+      document.getElementById('hvacMini').className = !isDucted
+        ? 'p-3 rounded-xl border-2 border-emerald-600 bg-emerald-50 text-emerald-900 font-semibold text-sm text-left cursor-pointer'
+        : 'p-3 rounded-xl border-2 border-slate-200 bg-white text-slate-700 font-semibold text-sm text-left cursor-pointer';
+      updateCalc();
+    }
+
+    function setBattery(kwh) {
+      document.getElementById('pvBat').value = kwh;
+      updateCalc();
+    }
+
+    function updateCalc() {
+      const kw = Number(document.getElementById('pvKw').value);
+      const bat = Number(document.getElementById('pvBat').value);
+      const sqft = Number(document.getElementById('homeSqft').value);
+
+      document.getElementById('pvKwVal').textContent = kw;
+      document.getElementById('pvBatVal').textContent = bat % 1 === 0 ? bat.toFixed(0) : bat.toFixed(1);
+      document.getElementById('homeSqftVal').textContent = sqft.toLocaleString('en-US');
+
+      // Highlight active battery preset pill
+      document.querySelectorAll('.bat-pill').forEach(btn => {
+        const isMatch = Number(btn.getAttribute('data-kwh')) === bat;
+        btn.className = isMatch
+          ? 'bat-pill px-3 py-1.5 rounded-lg text-xs font-bold border border-emerald-600 bg-emerald-50 text-emerald-800 transition-colors cursor-pointer'
+          : 'bat-pill px-3 py-1.5 rounded-lg text-xs font-semibold border border-slate-200 hover:border-emerald-500 text-slate-600 transition-colors cursor-pointer';
+      });
+
+      // 2026 US Solar Benchmarks: $2.70 - $3.36 / W (with slight scale degression > 15 kW)
+      const pvScale = kw > 25 ? 0.88 : (kw > 15 ? 0.94 : 1.0);
+      // 2026 US Installed Battery Benchmarks: ~$820 - $1,180 / kWh (with scale degression for multi-battery up to 100 kWh)
+      const batScale = bat > 50 ? 0.78 : (bat > 27 ? 0.85 : (bat > 15 ? 0.92 : 1.0));
+
+      const solarMin = (kw * 1000 * 2.70 * pvScale) + (bat * 820 * batScale);
+      const solarMax = (kw * 1000 * 3.36 * pvScale) + (bat * 1180 * batScale);
+
+      // 2026 US Heat Pump Benchmarks
+      const sqftFactor = 0.75 + ((sqft - 1000) / 4000) * 0.95;
+      const hvacTypeFactor = currentHvacType === 'ducted' ? 1.0 : 1.12;
+      const hvacMin = 13500 * sqftFactor * hvacTypeFactor;
+      const hvacMax = 21500 * sqftFactor * hvacTypeFactor;
+
+      let minTotal = 0;
+      let maxTotal = 0;
+      let subText = '';
+
+      const batLabel = bat > 0 ? ' + ' + (bat % 1 === 0 ? bat.toFixed(0) : bat.toFixed(1)) + ' kWh storage' : ' (solar only)';
+      const hvacLabel = currentHvacType === 'ducted' ? 'central ducted' : 'multi-zone mini-split';
+
+      if (currentSystem === 'SOLAR') {
+        minTotal = solarMin;
+        maxTotal = solarMax;
+        subText = '2026 US cash benchmark ($2.70–$3.36/W solar) for ' + kw + ' kW' + batLabel + ' before state/utility incentives.';
+      } else if (currentSystem === 'HVAC') {
+        minTotal = hvacMin;
+        maxTotal = hvacMax;
+        subText = '2026 US installed range for a ' + hvacLabel + ' heat pump (' + sqft.toLocaleString('en-US') + ' sq ft) before state/utility rebates.';
+      } else {
+        minTotal = (solarMin + hvacMin) * 0.96;
+        maxTotal = (solarMax + hvacMax) * 0.96;
+        subText = 'Combined 2026 US cash benchmark for ' + kw + ' kW' + batLabel + ' + ' + hvacLabel + ' heat pump (' + sqft.toLocaleString('en-US') + ' sq ft).';
+      }
+
+      // TPO Note adjustment on header label
+      document.getElementById('calcHeaderLabel').textContent = currentDealType === 'TPO'
+        ? '2026 US Cash-Equivalent Reference'
+        : '2026 US Fair Cash Benchmark';
+
+      // Exposure / Red Flag Estimator
+      let riskMin = 0;
+      let riskMax = 0;
+      if (document.getElementById('chkTrap1').checked) {
+        // Hidden dealer fees ~20-30% of quote
+        riskMin += Math.max(4500, minTotal * 0.18);
+        riskMax += Math.max(8500, maxTotal * 0.28);
+      }
+      if (document.getElementById('chkTrap2').checked) {
+        // Main Panel Upgrade (MPU) 200A
+        riskMin += 2500;
+        riskMax += 5000;
+      }
+      if (document.getElementById('chkTrap3').checked) {
+        // 25-year escalator excess cost
+        riskMin += 4000;
+        riskMax += 11000;
+      }
+      if (document.getElementById('chkTrap4').checked) {
+        // Misstated 30% credit on 2026 cash/loan quote
+        riskMin += minTotal * 0.25;
+        riskMax += maxTotal * 0.30;
+      }
+
+      document.getElementById('calcRange').textContent = formatUSD(minTotal) + ' – ' + formatUSD(maxTotal);
+      document.getElementById('calcSub').textContent = subText;
+      document.getElementById('calcRisk').textContent = riskMax > 0
+        ? '~' + formatUSD(riskMin) + ' – ' + formatUSD(riskMax)
+        : 'Low ($0)';
+    }
+
+    // =========================================================================
+    // 3. CHECKOUT HANDLER (NO alert())
+    // =========================================================================
+    function startCheckout() {
+      if (!STRIPE_CHECKOUT_URL_USD || STRIPE_CHECKOUT_URL_USD.includes('YOUR_USD_LINK')) {
+        openModal('checkoutNotice');
+        return;
+      }
+      window.location.href = STRIPE_CHECKOUT_URL_USD;
+    }
+
+    // =========================================================================
+    // 4. LEGAL MODALS (#terms, #privacy, #contact)
+    // =========================================================================
+    const MODAL_CONTENT = {
+      terms: {
+        title: 'Terms of Service',
+        html: `
+          <p><strong>1. Service Description</strong><br />
+          SolarQuoteAudit US (operated by Quadratico – Raffaele Boschi) provides an automated, AI-assisted informational and market-benchmark review of user-uploaded residential solar, battery storage, and heat pump PDF proposals, delivered electronically by email.</p>
+          <p><strong>2. AI Disclosure &amp; Independent Verification Duty</strong><br />
+          Reports are generated automatically using Artificial Intelligence. Automated PDF extraction and financial modeling may contain inaccuracies, omissions, or misread line items. You agree to independently verify all figures, financing terms, tax credit eligibility, and contract clauses directly against your original proposal before negotiating or signing any binding agreement.</p>
+          <p><strong>3. No Professional Advice</strong><br />
+          The report is provided strictly for general educational and informational purposes. It does not constitute legal, tax, financial, electrical, structural, or licensed engineering advice. All pricing benchmarks are statistical 2026 estimates and vary by state, utility, and site conditions.</p>
+          <p><strong>4. Personal Use Only</strong><br />
+          Your report is prepared solely for your personal, private evaluation and is not intended for public distribution or defamatory use against any third party.</p>
+          <p><strong>5. Pricing, Payment &amp; Refunds</strong><br />
+          The fee is a one-time payment of $19 USD processed via Stripe. Because the personalized digital analysis begins immediately upon PDF upload, sales are generally final once delivered; however, if a technical failure or unreadable scan prevents a valid report, contact us within 7 days for a prompt re-run or refund.</p>
+          <p><strong>6. Limitation of Liability</strong><br />
+          To the maximum extent permitted by applicable law, the service is provided "as is" without warranties of any kind. In no event shall Quadratico be liable for indirect, incidental, or consequential damages, or for the outcome of any third-party installation or financing contract. Total aggregate liability shall not exceed the $19 fee paid for the service.</p>
+        `
+      },
+      privacy: {
+        title: 'Privacy Policy',
+        html: `
+          <p><strong>1. Operator</strong><br />
+          SolarQuoteAudit US is operated by Quadratico – Raffaele Boschi, Badenerstrasse 114, 8952 Schlieren, Switzerland (Email: raffaele.boschi@gmail.com).</p>
+          <p><strong>2. Data We Collect &amp; How We Use It</strong><br />
+          We collect only your email address, selected state/project details, and the PDF quote you upload solely to generate and email your requested audit report.</p>
+          <p><strong>3. No Lead Selling</strong><br />
+          We do <strong>not</strong> sell, rent, or share your contact details or proposals with solar installers, HVAC contractors, lead aggregators, or marketing networks.</p>
+          <p><strong>4. Service Providers</strong><br />
+          Payments and tax compliance are processed securely by Stripe. Automated PDF analysis is performed via encrypted API infrastructure (Google Gemini API and cloud workflow hosting on Railway/n8n) strictly for generating your report. Only anonymized summary metrics (date, state, rating category) are logged internally for quality control.</p>
+          <p><strong>5. Data Deletion Requests</strong><br />
+          You may request access to or deletion of your personal data at any time by emailing raffaele.boschi@gmail.com.</p>
+        `
+      },
+      contact: {
+        title: 'Contact & Operator Information',
+        html: `
+          <p><strong>Operated by:</strong><br />
+          Quadratico – Raffaele Boschi<br />
+          Badenerstrasse 114<br />
+          8952 Schlieren, Switzerland</p>
+          <p><strong>Support &amp; Refund Requests:</strong><br />
+          Email: <a href="mailto:raffaele.boschi@gmail.com" class="text-emerald-700 underline">raffaele.boschi@gmail.com</a></p>
+          <p class="text-xs text-slate-500 pt-2 border-t border-slate-100">
+            SolarQuoteAudit US is an independent digital tool and has no affiliation, referral agreement, or commission arrangement with any solar or HVAC installer.
+          </p>
+        `
+      },
+      checkoutNotice: {
+        title: 'Stripe USD Link Not Yet Connected',
+        html: `
+          <p>Your US landing page is ready! Simply paste your <strong>$19.00 USD Stripe Payment Link</strong> into <code>STRIPE_CHECKOUT_URL_USD</code> at the bottom of this HTML file on GitHub.</p>
+        `
+      }
+    };
+
+    function openModal(key) {
+      const content = MODAL_CONTENT[key];
+      if (!content) return;
+      document.getElementById('modalTitle').textContent = content.title;
+      document.getElementById('modalBody').innerHTML = content.html;
+      document.getElementById('modalBackdrop').classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeModal() {
+      document.getElementById('modalBackdrop').classList.add('hidden');
+      document.body.style.overflow = '';
+    }
+
+    function closeModalOnBackdrop(event) {
+      if (event.target.id === 'modalBackdrop') closeModal();
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeModal();
+    });
+
+    function checkHashModal() {
+      const hash = window.location.hash.replace('#', '').toLowerCase();
+      if (MODAL_CONTENT[hash]) openModal(hash);
+    }
+    window.addEventListener('hashchange', checkHashModal);
+
+    window.addEventListener('DOMContentLoaded', () => {
+      updateCalc();
+      checkHashModal();
+    });
+  </script>
+</body>
+</html>
