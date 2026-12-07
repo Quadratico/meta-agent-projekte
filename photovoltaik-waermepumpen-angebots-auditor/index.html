@@ -91,7 +91,7 @@
       <!-- Header CTA -->
       <button type="button" onclick="startCheckout()" class="inline-flex items-center gap-2 bg-slate-900 hover:bg-emerald-600 text-white text-sm font-semibold px-4 py-2.5 rounded-xl shadow-sm transition-all cursor-pointer">
         <span>Angebot prüfen</span>
-        <span class="bg-white/15 px-2 py-0.5 rounded-lg text-xs font-bold js-price-label">19 €</span>
+        <span class="bg-white/15 px-2 py-0.5 rounded-lg text-xs font-bold js-price-label">39 €</span>
       </button>
     </div>
   </header>
@@ -129,7 +129,7 @@
       <!-- Primäre & Sekundäre CTAs -->
       <div class="mt-9 flex flex-col sm:flex-row items-center justify-center gap-3.5">
         <button type="button" onclick="startCheckout()" class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-base px-7 py-4 rounded-2xl shadow-lg shadow-emerald-600/20 transition-all cursor-pointer">
-          <span>PDF-Angebot jetzt tiefenprüfen (<span class="js-price-label">19 €</span>)</span>
+          <span>PDF-Angebot jetzt tiefenprüfen (<span class="js-price-label">39 €</span>)</span>
           <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
           </svg>
@@ -362,7 +362,7 @@
 
             <div class="mt-8 pt-6 border-t border-slate-200">
               <button type="button" onclick="startCheckout()" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-4 px-5 rounded-2xl shadow-md shadow-emerald-600/15 transition-all cursor-pointer">
-                Jetzt mein PDF prüfen lassen (<span class="js-price-label">19 €</span>)
+                Jetzt mein PDF prüfen lassen (<span class="js-price-label">39 €</span>)
               </button>
               <p class="text-[11px] text-slate-500 text-center mt-2.5 js-payment-hint">
                 Einmalzahlung · Sicher via Stripe (Karte, Apple Pay, Google Pay)
@@ -493,7 +493,7 @@
       <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
         <div class="bg-white rounded-3xl p-7 border border-slate-200 shadow-sm">
           <div class="w-11 h-11 rounded-2xl bg-slate-900 text-white font-extrabold flex items-center justify-center text-lg mb-5">1</div>
-          <h3 class="font-bold text-lg text-slate-900">Sicher bezahlen (<span class="js-price-label">19 €</span>)</h3>
+          <h3 class="font-bold text-lg text-slate-900">Sicher bezahlen (<span class="js-price-label">39 €</span>)</h3>
           <p class="mt-2 text-sm text-slate-600 leading-relaxed">
             Einmalige Zahlung ohne Abo über unseren sicheren Stripe-Checkout. Sie erhalten automatisch eine ordentliche Quittung/Rechnung per E-Mail.
           </p>
@@ -542,7 +542,7 @@
 
           <div class="md:col-span-5 bg-white/10 backdrop-blur-sm border border-white/15 rounded-2xl p-6 text-center">
             <div class="text-xs font-semibold uppercase tracking-wider text-slate-300">Einmalig · Kein Abo</div>
-            <div class="text-4xl sm:text-5xl font-extrabold text-white mt-2 js-price-label">19 €</div>
+            <div class="text-4xl sm:text-5xl font-extrabold text-white mt-2 js-price-label">39 €</div>
             <div class="text-xs text-slate-300 mt-1">inkl. gesetzlicher MwSt.</div>
 
             <button type="button" onclick="startCheckout()" class="mt-6 w-full bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold py-4 px-5 rounded-xl shadow-lg transition-all cursor-pointer">
@@ -657,8 +657,8 @@
     // =========================================================================
     // 1. STRIPE-ZAHLUNGSLINKS (live)
     // =========================================================================
-    const STRIPE_CHECKOUT_URL_EUR = "https://buy.stripe.com/fZu6oA4PXgqQbJC4E91sQ00";
-    const STRIPE_CHECKOUT_URL_CH  = "https://buy.stripe.com/7sYbIUbelgqQ7tm9Yt1sQ01";
+    const STRIPE_CHECKOUT_URL_EUR = "https://buy.stripe.com/7sYaEQ5U1a2s14Y7Ql1sQ04";
+    const STRIPE_CHECKOUT_URL_CH  = "https://buy.stripe.com/3cI28k4PX1vWaFy0nT1sQ03";
 
     // =========================================================================
     // 2. ZUSTAND & REGIONALE BENCHMARKS 2026
@@ -671,7 +671,7 @@
       DE: {
         name: 'Deutschland (EUR)',
         currency: '€',
-        priceLabel: '19 €',
+        priceLabel: '39 €',
         heroAmount: '25.000 €',
         paymentHint: 'Einmalzahlung · Sicher via Stripe (Karte, Apple Pay, Google Pay)',
         pvMinPerKwp: 1100,
@@ -696,7 +696,7 @@
       AT: {
         name: 'Österreich (EUR)',
         currency: '€',
-        priceLabel: '19 €',
+        priceLabel: '39 €',
         heroAmount: '25.000 €',
         paymentHint: 'Einmalzahlung · Sicher via Stripe (Karte, EPS, Apple Pay, Google Pay)',
         pvMinPerKwp: 1200,
@@ -721,7 +721,7 @@
       CH: {
         name: 'Schweiz (CHF)',
         currency: 'CHF',
-        priceLabel: '19 CHF',
+        priceLabel: '39 CHF',
         heroAmount: '25.000 CHF',
         paymentHint: 'Einmalzahlung · Sicher via Stripe (Karte, Apple Pay, Google Pay)',
         pvMinPerKwp: 1750,
@@ -950,7 +950,7 @@
           <p><strong>4. Persönlicher Eigengebrauch</strong><br />
           Der Prüfbericht wird ausschließlich für den persönlichen Eigengebrauch des Bestellers erstellt und ist nicht zur öffentlichen Verbreitung oder zur geschäftsschädigenden Verwendung gegenüber Dritten bestimmt.</p>
           <p><strong>5. Preise &amp; Zahlung</strong><br />
-          Es gilt der im Bestellvorgang angezeigte Einmalpreis (19 € für DE/AT bzw. 19 CHF für die Schweiz) inklusive gesetzlicher Umsatzsteuer. Die Zahlungsabwicklung erfolgt über Stripe.</p>
+          Es gilt der im Bestellvorgang angezeigte Einmalpreis (39 € für DE/AT bzw. 39 CHF für die Schweiz) inklusive gesetzlicher Umsatzsteuer. Die Zahlungsabwicklung erfolgt über Stripe.</p>
           <p><strong>6. Haftungsbegrenzung</strong><br />
           Wir haften unbeschränkt bei Vorsatz, grober Fahrlässigkeit sowie bei Schäden aus der Verletzung des Lebens, des Körpers oder der Gesundheit. Bei leichter Fahrlässigkeit ist die Haftung – soweit gesetzlich zulässig – ausgeschlossen; für mittelbare Schäden, entgangenen Gewinn oder das Ergebnis von Preisverhandlungen mit Dritten wird keine Haftung übernommen.</p>
           <p><strong>7. Anwendbares Recht</strong><br />
