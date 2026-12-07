@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://solaraudit-check.com/sitemap.xml
