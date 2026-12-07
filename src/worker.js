@@ -5,7 +5,10 @@ const ZAHN_HOST = 'zahnplan-check.com';
 const ZAHN_PFAD = '/zahnersatz-kostenplan-check/';
 
 const ZAHN_ROBOTS = `User-agent: *\nAllow: /\n\nSitemap: https://${ZAHN_HOST}/sitemap.xml\n`;
-const ZAHN_SITEMAP = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n  <url><loc>https://${ZAHN_HOST}/</loc><lastmod>2026-12-07</lastmod></url>\n</urlset>\n`;
+// Seiten der Zahn-Domain (liegen im Repo unter /zahnersatz-kostenplan-check/<pfad>/)
+const ZAHN_SEITEN = ['', 'festzuschuss-2027/', 'heil-und-kostenplan-pruefen/', 'goz-steigerungsfaktor/'];
+const ZAHN_SITEMAP = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n` +
+  ZAHN_SEITEN.map(s => `  <url><loc>https://${ZAHN_HOST}/${s}</loc><lastmod>2026-12-07</lastmod></url>\n`).join('') + `</urlset>\n`;
 
 export default {
   async fetch(request, env) {
@@ -22,17 +25,26 @@ export default {
       if (p === '/robots.txt') return new Response(ZAHN_ROBOTS, { headers: { 'content-type': 'text/plain; charset=utf-8' } });
       if (p === '/sitemap.xml') return new Response(ZAHN_SITEMAP, { headers: { 'content-type': 'application/xml; charset=utf-8' } });
       if (p.startsWith('/assets/')) return env.ASSETS.fetch(request);
-      if (p === '/' || p === '/index.html') {
-        url.pathname = ZAHN_PFAD;
-        return env.ASSETS.fetch(new Request(url.toString(), request));
+      // Alte Pfade mit Ordner-Präfix auf die kurze Adresse umleiten
+      if (p.startsWith(ZAHN_PFAD)) return Response.redirect(`https://${ZAHN_HOST}/${p.slice(ZAHN_PFAD.length)}`, 301);
+      url.pathname = ZAHN_PFAD + (p === '/index.html' ? '' : p.slice(1));
+      const res = await env.ASSETS.fetch(new Request(url.toString(), request));
+      // Weiterleitung von Assets (z. B. fehlender Schrägstrich) auf die kurze Adresse umschreiben
+      if (res.status >= 300 && res.status < 400) {
+        const loc = res.headers.get('location') || '';
+        const ziel = new URL(loc, url);
+        const kurz = ziel.pathname.startsWith(ZAHN_PFAD) ? '/' + ziel.pathname.slice(ZAHN_PFAD.length) : '/';
+        return Response.redirect(`https://${ZAHN_HOST}${kurz}`, 301);
       }
-      // SolarAudit-Seiten und alte Pfade gehören nicht zu dieser Marke
-      return Response.redirect(`https://${ZAHN_HOST}/`, 301);
+      // Unbekannte Pfade (auch SolarAudit-Seiten) gehören nicht zu dieser Marke
+      if (res.status === 404) return Response.redirect(`https://${ZAHN_HOST}/`, 302);
+      return res;
     }
 
     // SolarAudit-Domain: alte Zahn-Adresse auf die eigene Domain umleiten
-    if (url.pathname === ZAHN_PFAD || url.pathname === ZAHN_PFAD.slice(0, -1) || url.pathname === ZAHN_PFAD + 'index.html') {
-      return Response.redirect(`https://${ZAHN_HOST}/${url.search}${url.hash}`, 301);
+    if (url.pathname === ZAHN_PFAD.slice(0, -1) || url.pathname.startsWith(ZAHN_PFAD)) {
+      const rest = url.pathname.slice(ZAHN_PFAD.length).replace(/^index\.html$/, '');
+      return Response.redirect(`https://${ZAHN_HOST}/${rest}${url.search}`, 301);
     }
     return env.ASSETS.fetch(request);
   }
