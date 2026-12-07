@@ -4,37 +4,55 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>SolarAudit – Unabhängiger Check für Solar- und Wärmepumpen-Offerten</title>
-  <meta name="description" content="SolarAudit prüft Ihre Photovoltaik- oder Wärmepumpen-Offerte in Minuten. DACH und USA." />
-  <style>
-    body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#f8fafc;color:#0f172a;min-height:100vh;display:flex;align-items:center;justify-content:center}
-    main{max-width:640px;padding:32px 20px;text-align:center}
-    h1{font-size:28px;margin:0 0 8px}
-    p{color:#475569;line-height:1.6;margin:0 0 28px}
-    .grid{display:grid;gap:16px;grid-template-columns:1fr}
-    @media(min-width:560px){.grid{grid-template-columns:1fr 1fr}}
-    a.card{display:block;background:#fff;border:1px solid #e2e8f0;border-radius:14px;padding:22px;text-decoration:none;color:inherit;box-shadow:0 1px 2px rgba(0,0,0,.04)}
-    a.card:hover{border-color:#10b981}
-    .flag{font-size:30px}
-    .t{font-weight:700;margin:8px 0 4px}
-    .s{font-size:14px;color:#64748b}
-  </style>
+  <meta name="description" content="SolarAudit prüft Ihre Photovoltaik- oder Wärmepumpen-Offerte in ca. 15 Minuten: Marktvergleich, versteckte Kosten, fertige Rückfragen. Für Schweiz, Deutschland, Österreich und USA." />
+  <meta name="theme-color" content="#0f172a" />
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="SolarAudit" />
+  <meta property="og:title" content="SolarAudit – Offerte prüfen, bevor Sie unterschreiben" />
+  <meta property="og:description" content="Unabhängiger KI-Check für Photovoltaik- und Wärmepumpen-Offerten. DACH und USA." />
+  <link rel="preload" href="assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="assets/site.css" />
 </head>
-<body>
-  <main>
-    <h1>SolarAudit</h1>
-    <p>Unabhängiger KI-Check für Photovoltaik- und Wärmepumpen-Offerten.<br />Independent AI review of solar and heat pump quotes.</p>
-    <div class="grid">
-      <a class="card" href="photovoltaik-waermepumpen-angebots-auditor/">
-        <div class="flag">🇩🇪 🇦🇹 🇨🇭</div>
-        <div class="t">SolarAudit DACH</div>
-        <div class="s">Deutschland, Österreich, Schweiz</div>
+<body class="bg-slate-50 text-slate-900 font-sans antialiased min-h-screen flex flex-col">
+  <div class="pointer-events-none fixed inset-0 -z-10 bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-emerald-100/70 via-slate-50 to-slate-50"></div>
+
+  <header class="max-w-5xl w-full mx-auto px-5 pt-6 flex items-center gap-2.5">
+    <img src="assets/favicon.svg" alt="" class="w-9 h-9 rounded-xl" />
+    <span class="font-extrabold tracking-tight text-lg">SolarAudit</span>
+  </header>
+
+  <main class="flex-1 max-w-3xl w-full mx-auto px-5 py-14 sm:py-20 text-center">
+    <span class="inline-block text-xs font-bold uppercase tracking-wider text-emerald-700 bg-emerald-100 px-3 py-1 rounded-full mb-5">Unabhängig · Keine Provisionen</span>
+    <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight leading-tight">Prüfen Sie Ihre Solar- oder Wärmepumpen-Offerte, bevor Sie unterschreiben.</h1>
+    <p class="mt-5 text-slate-600 sm:text-lg leading-relaxed">Unabhängiger KI-Check mit Marktvergleich 2026, Kostenfallen-Radar und fertigen Rückfragen.<br class="hidden sm:inline" /> <span class="text-slate-500">Independent AI review of solar and heat pump quotes.</span></p>
+
+    <p class="mt-10 text-sm font-semibold text-slate-500">Wählen Sie Ihr Land · Choose your country</p>
+    <div class="mt-4 grid gap-4 grid-cols-1 sm:grid-cols-2 text-left">
+      <a href="photovoltaik-waermepumpen-angebots-auditor/#ch" class="group block bg-white border border-slate-200 rounded-3xl p-6 shadow-sm hover:border-emerald-500 hover:shadow-md transition-all">
+        <div class="text-3xl" aria-hidden="true">🇨🇭 🇩🇪 🇦🇹</div>
+        <div class="font-extrabold text-lg mt-3">SolarAudit DACH</div>
+        <div class="text-sm text-slate-500">Schweiz, Deutschland, Österreich · 39 CHF / 39 €</div>
+        <div class="mt-4 text-sm font-semibold text-emerald-700 group-hover:translate-x-1 transition-transform">Zur Prüfung →</div>
       </a>
-      <a class="card" href="us-solar-quote-audit/">
-        <div class="flag">🇺🇸</div>
-        <div class="t">SolarQuoteAudit US</div>
-        <div class="s">United States</div>
+      <a href="us-solar-quote-audit/" class="group block bg-white border border-slate-200 rounded-3xl p-6 shadow-sm hover:border-emerald-500 hover:shadow-md transition-all">
+        <div class="text-3xl" aria-hidden="true">🇺🇸</div>
+        <div class="font-extrabold text-lg mt-3">SolarQuoteAudit US</div>
+        <div class="text-sm text-slate-500">United States · $39</div>
+        <div class="mt-4 text-sm font-semibold text-emerald-700 group-hover:translate-x-1 transition-transform">Start your audit →</div>
       </a>
     </div>
   </main>
+
+  <footer class="border-t border-slate-200 bg-white/70">
+    <div class="max-w-5xl mx-auto px-5 py-6 flex flex-col sm:flex-row gap-3 items-center justify-between text-xs text-slate-500">
+      <span>© 2026 Quadratico · Schlieren, Schweiz</span>
+      <nav class="flex gap-4">
+        <a href="photovoltaik-waermepumpen-angebots-auditor/#impressum" class="hover:text-slate-900">Impressum</a>
+        <a href="photovoltaik-waermepumpen-angebots-auditor/#datenschutz" class="hover:text-slate-900">Datenschutz</a>
+        <a href="us-solar-quote-audit/#privacy" class="hover:text-slate-900">Privacy</a>
+      </nav>
+    </div>
+  </footer>
 </body>
 </html>

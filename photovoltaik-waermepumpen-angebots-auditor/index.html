@@ -7,60 +7,17 @@
   <meta name="description" content="Prüfen Sie Ihre Photovoltaik- oder Wärmepumpen-Offerte innerhalb von ca. 15 Minuten auf faire 2026-Marktpreise (DE, AT, CH), versteckte Kostenfallen und fehlende Positionen." />
 <meta name="google-site-verification" content="_25i280gBABb5yiPW9A_VfvE4E3pp2QDT2g5knUy2ks" />
 
-  <!-- Inter Schriftart für klare, moderne Typografie -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <meta name="theme-color" content="#0f172a" />
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml" />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="de_CH" />
+  <meta property="og:site_name" content="SolarAudit" />
+  <meta property="og:title" content="SolarAudit – Solar- &amp; Wärmepumpen-Offerte prüfen, bevor Sie unterschreiben" />
+  <meta property="og:description" content="Unabhängiger KI-Check Ihrer PV- oder Wärmepumpen-Offerte: Marktvergleich 2026, versteckte Kosten, 5 fertige Rückfragen. Einmalig 39 CHF / 39 €." />
 
-  <!-- Tailwind CSS -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
-          },
-        }
-      }
-    };
-  </script>
-
-  <style>
-    /* Saubere Range-Slider-Optik für Desktop & Mobile */
-    input[type="range"] {
-      -webkit-appearance: none;
-      appearance: none;
-      height: 8px;
-      border-radius: 9999px;
-      background: #e2e8f0;
-      outline: none;
-    }
-    input[type="range"]::-webkit-slider-thumb {
-      -webkit-appearance: none;
-      appearance: none;
-      width: 22px;
-      height: 22px;
-      border-radius: 9999px;
-      background: #059669;
-      border: 3px solid #ffffff;
-      box-shadow: 0 2px 8px rgba(5, 150, 105, 0.35);
-      cursor: pointer;
-      transition: transform 0.15s ease;
-    }
-    input[type="range"]::-webkit-slider-thumb:hover {
-      transform: scale(1.1);
-    }
-    input[type="range"]::-moz-range-thumb {
-      width: 22px;
-      height: 22px;
-      border-radius: 9999px;
-      background: #059669;
-      border: 3px solid #ffffff;
-      box-shadow: 0 2px 8px rgba(5, 150, 105, 0.35);
-      cursor: pointer;
-    }
-  </style>
+  <!-- Eigene, lokal gehostete Schrift + kompiliertes CSS (keine externen Dienste, keine Cookies) -->
+  <link rel="preload" href="../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="../assets/site.css" />
 </head>
 <body class="bg-slate-50 text-slate-900 font-sans antialiased selection:bg-emerald-100 selection:text-emerald-900">
 
@@ -68,15 +25,15 @@
   <header class="sticky top-0 z-40 bg-white/85 backdrop-blur-md border-b border-slate-200/80">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
       <!-- Logo -->
-      <a href="#" class="flex items-center gap-2.5 group">
+      <a href="./" class="flex items-center gap-2.5 group" aria-label="SolarAudit DACH – zum Seitenanfang">
         <div class="w-9 h-9 rounded-xl bg-slate-900 flex items-center justify-center shadow-sm group-hover:bg-emerald-600 transition-colors">
           <svg class="w-5 h-5 text-emerald-400 group-hover:text-white transition-colors" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v2m0 14v2m9-9h-2M5 12H3m15.364-6.364l-1.414 1.414M7.05 16.95l-1.414 1.414m12.728 0l-1.414-1.414M7.05 7.05L5.636 5.636M12 8a4 4 0 100 8 4 4 0 000-8z" />
           </svg>
         </div>
         <div class="leading-tight">
-          <span class="font-extrabold text-slate-900 tracking-tight text-base sm:text-lg block">SolarAudit <span class="text-emerald-600">DACH</span></span>
-          <span class="text-[11px] font-medium text-slate-500 hidden sm:block">Unabhängiger Angebots-Check 2026</span>
+          <span class="font-extrabold text-slate-900 tracking-tight text-base sm:text-lg block whitespace-nowrap">SolarAudit <span class="text-emerald-600">DACH</span></span>
+          <span class="text-[11px] font-medium text-slate-500 hidden sm:block">Unabhängiger Offerten-Check · aus der Schweiz</span>
         </div>
       </a>
 
@@ -85,12 +42,13 @@
         <a href="#rechner" class="hover:text-slate-900 transition-colors">Schnell-Rechner</a>
         <a href="#beispiel" class="hover:text-slate-900 transition-colors">Beispiel-Bericht</a>
         <a href="#ablauf" class="hover:text-slate-900 transition-colors">Ablauf</a>
+        <a href="#preis" class="hover:text-slate-900 transition-colors">Preis</a>
         <a href="#faq" class="hover:text-slate-900 transition-colors">Häufige Fragen</a>
       </nav>
 
       <!-- Header CTA -->
-      <button type="button" onclick="startCheckout()" class="inline-flex items-center gap-2 bg-slate-900 hover:bg-emerald-600 text-white text-sm font-semibold px-4 py-2.5 rounded-xl shadow-sm transition-all cursor-pointer">
-        <span>Angebot prüfen</span>
+      <button type="button" onclick="startCheckout()" class="inline-flex items-center gap-2 whitespace-nowrap bg-slate-900 hover:bg-emerald-600 text-white text-sm font-semibold px-3.5 sm:px-4 py-2.5 rounded-xl shadow-sm transition-all cursor-pointer">
+        <span><span class="hidden sm:inline">Angebot </span><span class="sm:hidden">Jetzt </span>prüfen</span>
         <span class="bg-white/15 px-2 py-0.5 rounded-lg text-xs font-bold js-price-label">39 €</span>
       </button>
     </div>
@@ -103,15 +61,15 @@
 
     <div class="max-w-5xl mx-auto px-4 sm:px-6 text-center">
       <!-- Region-Umschalter direkt prominent im Hero -->
-      <div class="inline-flex items-center p-1 bg-white border border-slate-200 rounded-2xl shadow-sm mb-8">
-        <button type="button" data-region="DE" onclick="setRegion('DE')" class="region-btn px-3.5 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all cursor-pointer">
-          🇩🇪 Deutschland (EUR)
+      <div class="inline-flex items-center p-1 bg-white border border-slate-200 rounded-2xl shadow-sm mb-8" role="group" aria-label="Land wählen">
+        <button type="button" data-region="DE" onclick="setRegion('DE')" class="region-btn px-3.5 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all cursor-pointer" aria-label="Deutschland (EUR)">
+          <span class="sm:hidden">🇩🇪 DE</span><span class="hidden sm:inline">🇩🇪 Deutschland (EUR)</span>
         </button>
-        <button type="button" data-region="AT" onclick="setRegion('AT')" class="region-btn px-3.5 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all cursor-pointer">
-          🇦🇹 Österreich (EUR)
+        <button type="button" data-region="AT" onclick="setRegion('AT')" class="region-btn px-3.5 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all cursor-pointer" aria-label="Österreich (EUR)">
+          <span class="sm:hidden">🇦🇹 AT</span><span class="hidden sm:inline">🇦🇹 Österreich (EUR)</span>
         </button>
-        <button type="button" data-region="CH" onclick="setRegion('CH')" class="region-btn px-3.5 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all cursor-pointer">
-          🇨🇭 Schweiz (CHF)
+        <button type="button" data-region="CH" onclick="setRegion('CH')" class="region-btn px-3.5 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all cursor-pointer" aria-label="Schweiz (CHF)">
+          <span class="sm:hidden">🇨🇭 CH</span><span class="hidden sm:inline">🇨🇭 Schweiz (CHF)</span>
         </button>
       </div>
 
@@ -127,7 +85,7 @@
       </p>
 
       <!-- Primäre & Sekundäre CTAs -->
-      <div class="mt-9 flex flex-col sm:flex-row items-center justify-center gap-3.5">
+      <div id="heroCta" class="mt-9 flex flex-col sm:flex-row items-center justify-center gap-3.5">
         <button type="button" onclick="startCheckout()" class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-base px-7 py-4 rounded-2xl shadow-lg shadow-emerald-600/20 transition-all cursor-pointer">
           <span>PDF-Angebot jetzt tiefenprüfen (<span class="js-price-label">39 €</span>)</span>
           <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
@@ -139,25 +97,68 @@
         </a>
       </div>
 
+      <p class="mt-4 text-xs sm:text-sm text-slate-500">Einmalig <strong class="text-slate-700 js-price-label">39 €</strong> · kein Abo · Geld zurück, falls Ihr PDF technisch nicht auswertbar ist</p>
+
       <!-- Vertrauens-Leiste -->
       <div class="mt-10 pt-8 border-t border-slate-200/80 grid grid-cols-1 sm:grid-cols-3 gap-4 max-w-3xl mx-auto text-sm text-slate-600">
         <div class="flex items-center justify-center gap-2">
           <svg class="w-5 h-5 text-emerald-600 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
           </svg>
-          <span>100 % unabhängig · Keine Provisionen</span>
+          <span>Unabhängig · keine Provisionen</span>
         </div>
         <div class="flex items-center justify-center gap-2">
           <svg class="w-5 h-5 text-emerald-600 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
           </svg>
-          <span>Ergebnis in ca. 15 Min. · Kein Abo</span>
+          <span>Bericht in ca. 15 Minuten</span>
         </div>
         <div class="flex items-center justify-center gap-2">
           <svg class="w-5 h-5 text-emerald-600 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
           </svg>
-          <span>Sichere Stripe-Zahlung · Sofortrechnung</span>
+          <span>Sichere Zahlung über Stripe</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== NUTZEN ==================== -->
+  <section id="nutzen" class="py-12 sm:py-16 bg-white border-y border-slate-200/80">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+      <div class="text-center max-w-2xl mx-auto mb-10">
+        <span class="inline-block text-xs font-bold uppercase tracking-wider text-emerald-700 bg-emerald-100 px-3 py-1 rounded-full mb-3">Warum vorher prüfen?</span>
+        <h2 class="text-2xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">Eine Offerte ist schwer zu vergleichen. Wir machen es einfach.</h2>
+        <p class="mt-3 text-slate-600 text-sm sm:text-base">Viele Angebote sehen auf den ersten Blick ähnlich aus. Die Unterschiede stecken in Einzelpreisen, „bauseits“-Klauseln und fehlenden Positionen, die später als Nachtrag kommen.</p>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        <div class="bg-white rounded-3xl p-6 border border-slate-200 shadow-sm">
+          <div class="w-11 h-11 rounded-2xl bg-emerald-50 text-emerald-700 flex items-center justify-center mb-4">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" /></svg>
+          </div>
+          <h3 class="font-bold text-slate-900">Wirklich unabhängig</h3>
+          <p class="mt-1.5 text-sm text-slate-600 leading-relaxed">Wir verkaufen keine Anlagen und erhalten keine Provisionen von Installateuren. Der Bericht ist nur Ihren Interessen verpflichtet.</p>
+        </div>
+        <div class="bg-white rounded-3xl p-6 border border-slate-200 shadow-sm">
+          <div class="w-11 h-11 rounded-2xl bg-emerald-50 text-emerald-700 flex items-center justify-center mb-4">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
+          </div>
+          <h3 class="font-bold text-slate-900">Teure Nachträge vermeiden</h3>
+          <p class="mt-1.5 text-sm text-slate-600 leading-relaxed">Gerüst, Zähler- oder Elektroumbau und Anmeldungen fehlen oft im Preis. Der Bericht zeigt, was fehlt, bevor Sie unterschreiben.</p>
+        </div>
+        <div class="bg-white rounded-3xl p-6 border border-slate-200 shadow-sm">
+          <div class="w-11 h-11 rounded-2xl bg-emerald-50 text-emerald-700 flex items-center justify-center mb-4">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z" /></svg>
+          </div>
+          <h3 class="font-bold text-slate-900">Besser verhandeln</h3>
+          <p class="mt-1.5 text-sm text-slate-600 leading-relaxed">Sie erhalten 5 höfliche, fachlich präzise Rückfragen, die Sie direkt per E-Mail an den Anbieter schicken können.</p>
+        </div>
+        <div class="bg-white rounded-3xl p-6 border border-slate-200 shadow-sm">
+          <div class="w-11 h-11 rounded-2xl bg-emerald-50 text-emerald-700 flex items-center justify-center mb-4">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
+          </div>
+          <h3 class="font-bold text-slate-900">In ca. 15 Minuten</h3>
+          <p class="mt-1.5 text-sm text-slate-600 leading-relaxed">Kein Termin, kein Hausbesuch, kein Abo. PDF hochladen und der Bericht kommt per E-Mail, auch abends und am Wochenende.</p>
         </div>
       </div>
     </div>
@@ -519,7 +520,7 @@
   </section>
 
   <!-- ==================== PREIS & CHECKOUT BOX ==================== -->
-  <section class="py-12 sm:py-16">
+  <section id="preis" class="py-12 sm:py-16 scroll-mt-16">
     <div class="max-w-4xl mx-auto px-4 sm:px-6">
       <div class="bg-slate-900 text-white rounded-3xl p-7 sm:p-12 shadow-2xl relative overflow-hidden">
         <div class="pointer-events-none absolute -top-24 -right-24 w-72 h-72 rounded-full bg-emerald-500/20 blur-3xl"></div>
@@ -534,16 +535,17 @@
             </h2>
             <ul class="space-y-2.5 text-sm text-slate-300 pt-1">
               <li class="flex items-center gap-2.5"><span class="text-emerald-400 font-bold">✓</span> Vollständige PDF-Prüfung (Photovoltaik, Speicher &amp; Wärmepumpe)</li>
-              <li class="flex items-center gap-2.5"><span class="text-emerald-400 font-bold">✓</span> Exakte Richtwerte 2026 für Deutschland, Österreich oder Schweiz</li>
+              <li class="flex items-center gap-2.5"><span class="text-emerald-400 font-bold">✓</span> Aktuelle Richtwerte 2026 für Deutschland, Österreich oder die Schweiz</li>
               <li class="flex items-center gap-2.5"><span class="text-emerald-400 font-bold">✓</span> Aufdeckung von Bauseits-Klauseln &amp; fehlenden Pflichtpositionen</li>
               <li class="flex items-center gap-2.5"><span class="text-emerald-400 font-bold">✓</span> 5 fertige Rückfragen zum direkten Kopieren</li>
+              <li class="flex items-center gap-2.5"><span class="text-emerald-400 font-bold">✓</span> Geld zurück, falls Ihr PDF technisch nicht auswertbar ist</li>
             </ul>
           </div>
 
           <div class="md:col-span-5 bg-white/10 backdrop-blur-sm border border-white/15 rounded-2xl p-6 text-center">
             <div class="text-xs font-semibold uppercase tracking-wider text-slate-300">Einmalig · Kein Abo</div>
             <div class="text-4xl sm:text-5xl font-extrabold text-white mt-2 js-price-label">39 €</div>
-            <div class="text-xs text-slate-300 mt-1">inkl. gesetzlicher MwSt.</div>
+            <div class="text-xs text-slate-300 mt-1">inkl. gesetzlicher MwSt. · pro geprüfte Offerte</div>
 
             <button type="button" onclick="startCheckout()" class="mt-6 w-full bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold py-4 px-5 rounded-xl shadow-lg transition-all cursor-pointer">
               Angebot jetzt prüfen
@@ -559,6 +561,22 @@
     </div>
   </section>
 
+  <!-- ==================== WER STECKT DAHINTER ==================== -->
+  <section id="ueber-uns" class="pb-4 sm:pb-8">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6">
+      <div class="bg-white rounded-3xl border border-slate-200 p-6 sm:p-8 flex flex-col sm:flex-row gap-6 items-start">
+        <div class="w-14 h-14 rounded-2xl bg-slate-900 text-emerald-400 flex items-center justify-center shrink-0 text-2xl" aria-hidden="true">🇨🇭</div>
+        <div>
+          <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 tracking-tight">Wer steckt hinter SolarAudit?</h2>
+          <p class="mt-2 text-sm sm:text-base text-slate-600 leading-relaxed">
+            SolarAudit ist ein kleiner, unabhängiger Service von Quadratico aus Schlieren (Kanton Zürich). Wir haben ihn gebaut, weil Hausbesitzer bei Solar- und Wärmepumpen-Offerten oft allein dastehen: hohe Beträge, viel Fachsprache und wenig Zeit für den Vergleich. Wir verkaufen keine Anlagen, vermitteln keine Installateure und nehmen keine Provisionen.
+          </p>
+          <p class="mt-3 text-sm text-slate-600">Fragen? Schreiben Sie uns: <a href="#impressum" class="text-emerald-700 font-semibold underline">Kontakt &amp; Impressum</a></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- ==================== FAQ SECTION ==================== -->
   <section id="faq" class="py-14 sm:py-20">
     <div class="max-w-3xl mx-auto px-4 sm:px-6">
@@ -568,9 +586,36 @@
 
       <div class="space-y-3">
         <details class="group bg-white rounded-2xl border border-slate-200 p-5 open:shadow-sm transition-all">
-          <summary class="flex items-center justify-between font-semibold text-slate-900 cursor-pointer list-none">
+          <summary class="flex items-center justify-between gap-4 font-semibold text-slate-900 cursor-pointer list-none">
+            <span>Welche Unterlagen brauche ich?</span>
+            <span class="text-slate-400 group-open:rotate-180 transition-transform" aria-hidden="true">▼</span>
+          </summary>
+          <p class="mt-3 text-sm text-slate-600 leading-relaxed">
+            Die Offerte bzw. das Angebot Ihres Installateurs als PDF. Am besten das Original-PDF, das Sie per E-Mail erhalten haben. Gut lesbare Scans funktionieren ebenfalls. Pro Kauf wird eine Offerte geprüft.
+          </p>
+        </details>
+        <details class="group bg-white rounded-2xl border border-slate-200 p-5 open:shadow-sm transition-all">
+          <summary class="flex items-center justify-between gap-4 font-semibold text-slate-900 cursor-pointer list-none">
+            <span>Was, wenn mein Angebot schon fair ist?</span>
+            <span class="text-slate-400 group-open:rotate-180 transition-transform" aria-hidden="true">▼</span>
+          </summary>
+          <p class="mt-3 text-sm text-slate-600 leading-relaxed">
+            Dann ist das eine gute Nachricht, die Sie schwarz auf weiß haben. Der Bericht bestätigt in diesem Fall die Einordnung und zeigt trotzdem, welche Punkte Sie vor der Unterschrift schriftlich festhalten sollten.
+          </p>
+        </details>
+        <details class="group bg-white rounded-2xl border border-slate-200 p-5 open:shadow-sm transition-all">
+          <summary class="flex items-center justify-between gap-4 font-semibold text-slate-900 cursor-pointer list-none">
+            <span>Was passiert, wenn etwas nicht klappt?</span>
+            <span class="text-slate-400 group-open:rotate-180 transition-transform" aria-hidden="true">▼</span>
+          </summary>
+          <p class="mt-3 text-sm text-slate-600 leading-relaxed">
+            Kommt Ihr Bericht nicht an oder ist Ihr PDF technisch nicht auswertbar, schreiben Sie uns kurz per E-Mail (siehe Impressum). Wir prüfen den Fall unkompliziert und erstatten den Betrag bei technischen Fehlern zurück.
+          </p>
+        </details>
+        <details class="group bg-white rounded-2xl border border-slate-200 p-5 open:shadow-sm transition-all">
+          <summary class="flex items-center justify-between gap-4 font-semibold text-slate-900 cursor-pointer list-none">
             <span>Was passiert mit meinen hochgeladenen Angebotsdaten (Datenschutz)?</span>
-            <span class="text-slate-400 group-open:rotate-180 transition-transform">▼</span>
+            <span class="text-slate-400 group-open:rotate-180 transition-transform" aria-hidden="true">▼</span>
           </summary>
           <p class="mt-3 text-sm text-slate-600 leading-relaxed">
             Ihr PDF wird ausschließlich vollautomatisiert zur Erstellung Ihres persönlichen Prüfberichts verarbeitet. Es erfolgt keine Weitergabe an Installateure, Makler oder Werbepartner. Details finden Sie in unserer Datenschutzerklärung.
@@ -578,9 +623,9 @@
         </details>
 
         <details class="group bg-white rounded-2xl border border-slate-200 p-5 open:shadow-sm transition-all">
-          <summary class="flex items-center justify-between font-semibold text-slate-900 cursor-pointer list-none">
+          <summary class="flex items-center justify-between gap-4 font-semibold text-slate-900 cursor-pointer list-none">
             <span>Funktioniert der Check auch für große Anlagen (bis 100 kWh Speicher) oder Kombi-Angebote?</span>
-            <span class="text-slate-400 group-open:rotate-180 transition-transform">▼</span>
+            <span class="text-slate-400 group-open:rotate-180 transition-transform" aria-hidden="true">▼</span>
           </summary>
           <p class="mt-3 text-sm text-slate-600 leading-relaxed">
             Ja. Unsere KI-Tiefenprüfung liest beliebige Anlagengrößen direkt aus Ihrem PDF aus – vom Einfamilienhaus über große Batteriespeicher bis 100 kWh und Mehrfamilienhäuser bis hin zu Kombi-Angeboten aus Photovoltaik, Speicher und Wärmepumpe.
@@ -588,9 +633,9 @@
         </details>
 
         <details class="group bg-white rounded-2xl border border-slate-200 p-5 open:shadow-sm transition-all">
-          <summary class="flex items-center justify-between font-semibold text-slate-900 cursor-pointer list-none">
+          <summary class="flex items-center justify-between gap-4 font-semibold text-slate-900 cursor-pointer list-none">
             <span>Berücksichtigt der Bericht die Unterschiede zwischen DE, AT und CH?</span>
-            <span class="text-slate-400 group-open:rotate-180 transition-transform">▼</span>
+            <span class="text-slate-400 group-open:rotate-180 transition-transform" aria-hidden="true">▼</span>
           </summary>
           <p class="mt-3 text-sm text-slate-600 leading-relaxed">
             Ja. Sie wählen im Upload-Formular gezielt Deutschland (EUR, z. B. 0 % MwSt., TAB/VDE), Österreich (EUR, z. B. EAG) oder die Schweiz (CHF, z. B. Pronovo-EIV, SUVA-Gerüst, ESTI/SiNa). Der Bericht nutzt die jeweils passenden 2026-Marktrichtwerte.
@@ -598,9 +643,9 @@
         </details>
 
         <details class="group bg-white rounded-2xl border border-slate-200 p-5 open:shadow-sm transition-all">
-          <summary class="flex items-center justify-between font-semibold text-slate-900 cursor-pointer list-none">
+          <summary class="flex items-center justify-between gap-4 font-semibold text-slate-900 cursor-pointer list-none">
             <span>Ersetzt der KI-Prüfbericht einen Gutachter oder Anwalt?</span>
-            <span class="text-slate-400 group-open:rotate-180 transition-transform">▼</span>
+            <span class="text-slate-400 group-open:rotate-180 transition-transform" aria-hidden="true">▼</span>
           </summary>
           <p class="mt-3 text-sm text-slate-600 leading-relaxed">
             Nein. SolarAudit DACH ist eine vollautomatisierte KI-Plausibilitäts- und Marktvergleichs-Orientierung zur Vorbereitung Ihrer eigenen Rückfragen. Technische Auslesefehler sind bei komplexen PDFs nie zu 100 % ausgeschlossen – prüfen Sie alle Zahlen stets am Original-Angebot gegen.
@@ -608,9 +653,9 @@
         </details>
 
         <details class="group bg-white rounded-2xl border border-slate-200 p-5 open:shadow-sm transition-all">
-          <summary class="flex items-center justify-between font-semibold text-slate-900 cursor-pointer list-none">
+          <summary class="flex items-center justify-between gap-4 font-semibold text-slate-900 cursor-pointer list-none">
             <span>Erhalte ich eine Rechnung für meine Unterlagen?</span>
-            <span class="text-slate-400 group-open:rotate-180 transition-transform">▼</span>
+            <span class="text-slate-400 group-open:rotate-180 transition-transform" aria-hidden="true">▼</span>
           </summary>
           <p class="mt-3 text-sm text-slate-600 leading-relaxed">
             Ja, direkt nach Abschluss der Zahlung über Stripe erhalten Sie automatisch eine ordentliche Quittung bzw. Rechnung inkl. ausgewiesener gesetzlicher Umsatzsteuer an Ihre angegebene E-Mail-Adresse.
@@ -621,20 +666,28 @@
   </section>
 
   <!-- ==================== FOOTER ==================== -->
-  <footer class="bg-white border-t border-slate-200 py-10">
+  <footer class="bg-white border-t border-slate-200 pt-10 pb-28 md:pb-10">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col md:flex-row items-center justify-between gap-6 text-sm text-slate-500">
-      <div>
-        <span class="font-bold text-slate-800">SolarAudit DACH</span> · Ein Service von Quadratico
-        <p class="text-xs text-slate-400 mt-1">Automatisierte KI-Orientierungshilfe · Keine Ingenieur-, Elektrofach- oder Rechtsberatung.</p>
+      <div class="text-center md:text-left">
+        <span class="font-bold text-slate-800">SolarAudit DACH</span> · Ein Service von Quadratico, Schlieren (Schweiz)
+        <p class="text-xs text-slate-400 mt-1">Automatisierte KI-Orientierungshilfe · Keine Ingenieur-, Elektrofach- oder Rechtsberatung · © 2026</p>
       </div>
-      <div class="flex flex-wrap items-center justify-center gap-5 font-medium">
-        <button type="button" onclick="openModal('impressum')" class="hover:text-slate-900 transition-colors cursor-pointer">Impressum</button>
-        <button type="button" onclick="openModal('datenschutz')" class="hover:text-slate-900 transition-colors cursor-pointer">Datenschutz</button>
-        <button type="button" onclick="openModal('agb')" class="hover:text-slate-900 transition-colors cursor-pointer">AGB</button>
-        <button type="button" onclick="openModal('widerruf')" class="hover:text-slate-900 transition-colors cursor-pointer">Widerrufsbelehrung (DE/AT)</button>
-      </div>
+      <nav class="flex flex-wrap items-center justify-center gap-x-5 gap-y-2 font-medium" aria-label="Rechtliches">
+        <a href="#impressum" class="hover:text-slate-900 transition-colors">Impressum</a>
+        <a href="#datenschutz" class="hover:text-slate-900 transition-colors">Datenschutz</a>
+        <a href="#agb" class="hover:text-slate-900 transition-colors">AGB</a>
+        <a href="#widerruf" class="hover:text-slate-900 transition-colors">Widerrufsbelehrung (DE/AT)</a>
+        <a href="../us-solar-quote-audit/" class="hover:text-slate-900 transition-colors">🇺🇸 US version</a>
+      </nav>
     </div>
   </footer>
+
+  <!-- ==================== MOBILE STICKY CTA ==================== -->
+  <div id="stickyCta" class="md:hidden fixed bottom-0 inset-x-0 z-30 bg-white/95 backdrop-blur border-t border-slate-200 px-4 py-3 translate-y-full transition-transform duration-300" style="padding-bottom:max(0.75rem, env(safe-area-inset-bottom))">
+    <button type="button" onclick="startCheckout()" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-3.5 rounded-2xl shadow-md cursor-pointer">
+      Offerte jetzt prüfen · <span class="js-price-label">39 €</span>
+    </button>
+  </div>
 
   <!-- ==================== RECHTLICHE MODALS & HINWEIS-FENSTER ==================== -->
   <div id="modalBackdrop" onclick="closeModalOnBackdrop(event)" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
@@ -722,7 +775,7 @@
         name: 'Schweiz (CHF)',
         currency: 'CHF',
         priceLabel: '39 CHF',
-        heroAmount: '25.000 CHF',
+        heroAmount: '25’000 CHF',
         paymentHint: 'Einmalzahlung · Sicher via Stripe (Karte, Apple Pay, Google Pay)',
         pvMinPerKwp: 1750,
         pvMaxPerKwp: 2300,
@@ -738,16 +791,16 @@
         trapLabel2: '<strong>Elektrotableau &amp; SiNa (ESTI)</strong> nicht fixiert',
         trapLabel3: '<strong>Hohe Anzahlung</strong> (&gt; 30 % vor Materiallieferung)',
         trapLabel4: '<strong>Pronovo-EIV / TAG-Meldung</strong> nicht inklusive',
-        samplePrice: '2.390 CHF/kWp (vor Pronovo-EIV)',
-        sampleSavings: 'ca. 2.800 – 4.900 CHF',
-        sampleTrap: '2.000 – 4.500 CHF',
+        samplePrice: '2’390 CHF/kWp (vor Pronovo-EIV)',
+        sampleSavings: 'ca. 2’800 – 4’900 CHF',
+        sampleTrap: '2’000 – 4’500 CHF',
         taxNote: 'brutto vor Abzug Pronovo-Einmalvergütung (CH 2026)'
       }
     };
 
     function formatMoney(amount, currency) {
       const rounded = Math.round(amount / 100) * 100;
-      const formatted = rounded.toLocaleString('de-DE');
+      const formatted = rounded.toLocaleString(currency === 'CHF' ? 'de-CH' : 'de-DE');
       return currency === 'CHF' ? formatted + ' CHF' : formatted + ' €';
     }
 
@@ -924,18 +977,25 @@
       datenschutz: {
         title: 'Datenschutzerklärung',
         html: `
+          <p class="text-xs text-slate-500">Stand: Dezember 2026 · gemäß Schweizer Datenschutzgesetz (DSG) und, soweit anwendbar, EU-DSGVO</p>
           <p><strong>1. Verantwortliche Stelle</strong><br />
           Quadratico – Raffaele Boschi, Badenerstrasse 114, CH-8952 Schlieren, Schweiz (E-Mail: raffaele.boschi@gmail.com).</p>
-          <p><strong>2. Zweck der Datenverarbeitung</strong><br />
-          Wir verarbeiten Ihre E-Mail-Adresse, die gewählte Region sowie das von Ihnen hochgeladene Angebots-PDF ausschließlich zur vollautomatisierten Erstellung und Zustellung Ihres angeforderten Prüfberichts.</p>
-          <p><strong>3. Einsatz von Dienstleistern (Auftragsverarbeitung)</strong><br />
-          • <strong>Zahlungsabwicklung:</strong> Stripe Payments Europe, Ltd. / Stripe, Inc. (Abwicklung von Zahlung, Rechnungsstellung und gesetzlicher Steuerabführung).<br />
-          • <strong>Automatisierte PDF-Auswertung:</strong> Zur KI-gestützten Analyse wird der Dokumenteninhalt verschlüsselt über eine geschützte API-Schnittstelle (Google Gemini API) verarbeitet.<br />
-          • <strong>Hosting &amp; Versand:</strong> Die technische Verarbeitung erfolgt über verschlüsselte Cloud-Infrastruktur (Railway/n8n) und E-Mail-Zustellung.</p>
-          <p><strong>4. Speicherdauer &amp; keine Weitergabe an Dritte</strong><br />
-          Ihre Angebots-PDFs werden nicht an Installateure, Makler oder Werbenetzwerke weitergegeben und nicht dauerhaft in öffentlichen Datenbanken gespeichert. Es werden lediglich anonymisierte Eckdaten (Datum, Region, Einordnung) zur internen Qualitäts- und Umsatzdokumentation protokolliert.</p>
-          <p><strong>5. Ihre Rechte</strong><br />
-          Sie haben im Rahmen des Schweizer DSG sowie der EU-DSGVO jederzeit das Recht auf Auskunft, Berichtigung oder Löschung Ihrer personenbezogenen Daten. Schreiben Sie dazu einfach an die im Impressum genannte E-Mail-Adresse.</p>
+          <p><strong>2. Besuch dieser Website</strong><br />
+          Diese Website setzt keine Cookies, kein Tracking und keine Analyse-Tools ein. Schriften werden lokal ausgeliefert, es werden keine Inhalte von Google Fonts oder anderen Drittservern geladen. Beim Aufruf verarbeitet unser Hosting-Anbieter Cloudflare, Inc. technisch notwendige Verbindungsdaten (z. B. IP-Adresse, Zeitpunkt, aufgerufene Seite), um die Seite auszuliefern und vor Angriffen zu schützen.</p>
+          <p><strong>3. Zweck der Datenverarbeitung beim Kauf</strong><br />
+          Wir verarbeiten Ihre E-Mail-Adresse, die gewählte Region, Zahlungsbestätigung sowie das von Ihnen hochgeladene Angebots-PDF ausschließlich zur vollautomatisierten Erstellung und Zustellung Ihres Prüfberichts, zur Abwicklung von Rückfragen und Erstattungen sowie zur Erfüllung gesetzlicher Aufbewahrungspflichten.</p>
+          <p><strong>4. Eingesetzte Dienstleister (Auftragsbearbeiter)</strong><br />
+          • <strong>Zahlung:</strong> Stripe Payments Europe, Ltd. (Irland) / Stripe, Inc. (USA) – Zahlung, Quittung, Steuerabwicklung.<br />
+          • <strong>KI-Auswertung:</strong> Google Gemini API (Google LLC, USA) – Analyse des Dokumenteninhalts über eine verschlüsselte Schnittstelle.<br />
+          • <strong>Automatisierung:</strong> n8n auf Railway (Railway Corp., USA) – Formular und Verarbeitung.<br />
+          • <strong>E-Mail-Versand:</strong> Google Gmail (Google LLC, USA).<br />
+          • <strong>Hosting der Website:</strong> Cloudflare, Inc. (USA).</p>
+          <p><strong>5. Bekanntgabe ins Ausland</strong><br />
+          Einige Dienstleister haben ihren Sitz in den USA oder in der EU. Die Übermittlung erfolgt auf Grundlage eines Angemessenheitsbeschlusses (z. B. Swiss-U.S. bzw. EU-U.S. Data Privacy Framework, soweit der Anbieter zertifiziert ist) oder von Standardvertragsklauseln.</p>
+          <p><strong>6. Keine Weitergabe, Speicherdauer</strong><br />
+          Ihre Angebots-PDFs werden nicht an Installateure, Makler oder Werbenetzwerke weitergegeben und nicht für Werbung genutzt. Wir speichern personenbezogene Daten nur so lange, wie es für die genannten Zwecke nötig ist oder das Gesetz es verlangt. Zur internen Qualitäts- und Umsatzdokumentation werden nur Eckdaten (Datum, Region, Einordnung) protokolliert.</p>
+          <p><strong>7. Ihre Rechte</strong><br />
+          Sie können jederzeit Auskunft, Berichtigung oder Löschung Ihrer Daten verlangen sowie der Bearbeitung widersprechen. Schreiben Sie dazu an die oben genannte E-Mail-Adresse. Sie haben zudem das Recht, sich beim Eidgenössischen Datenschutz- und Öffentlichkeitsbeauftragten (EDÖB) bzw. bei der Datenschutzbehörde Ihres Wohnsitzstaates zu beschweren.</p>
         `
       },
       agb: {
@@ -981,6 +1041,11 @@
     function closeModal() {
       document.getElementById('modalBackdrop').classList.add('hidden');
       document.body.style.overflow = '';
+      // Hash entfernen, damit derselbe Link erneut funktioniert
+      const hash = window.location.hash.replace('#', '').toLowerCase();
+      if (MODAL_CONTENT[hash] && history.replaceState) {
+        history.replaceState(null, '', window.location.pathname + window.location.search);
+      }
     }
 
     function closeModalOnBackdrop(event) {
@@ -994,19 +1059,48 @@
       if (e.key === 'Escape') closeModal();
     });
 
-    // Direkte URL-Hashes für Stripe (#agb, #datenschutz, #impressum, #widerruf) automatisch öffnen
+    // Direkte URL-Hashes für Stripe/Google (#agb, #datenschutz, #impressum, #widerruf) automatisch öffnen
+    // sowie Länder-Hashes für Anzeigen (#ch, #de, #at) -> Region direkt setzen
     function checkHashModal() {
       const hash = window.location.hash.replace('#', '').toLowerCase();
       if (MODAL_CONTENT[hash]) {
         openModal(hash);
+      } else if (REGION_CONFIG[hash.toUpperCase()]) {
+        setRegion(hash.toUpperCase());
       }
     }
     window.addEventListener('hashchange', checkHashModal);
 
+    // Start-Region: 1. Hash (#ch/#de/#at), 2. ?land=ch, 3. Browsersprache (de-CH -> Schweiz), sonst Deutschland
+    function detectRegion() {
+      const hash = window.location.hash.replace('#', '').toUpperCase();
+      if (REGION_CONFIG[hash]) return hash;
+      const param = (new URLSearchParams(window.location.search).get('land') || '').toUpperCase();
+      if (REGION_CONFIG[param]) return param;
+      const langs = (navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || '']);
+      for (const l of langs) {
+        const m = String(l).toUpperCase().match(/-(CH|AT|DE|LI)$/);
+        if (m) return m[1] === 'LI' ? 'CH' : m[1];
+      }
+      return 'DE';
+    }
+
+    // Mobile: Kauf-Leiste unten einblenden, sobald der Hero verlassen wurde
+    function initStickyCta() {
+      const bar = document.getElementById('stickyCta');
+      const hero = document.querySelector('h1');
+      if (!bar || !hero || !('IntersectionObserver' in window)) return;
+      new IntersectionObserver(([entry]) => {
+        const show = !entry.isIntersecting && entry.boundingClientRect.top < 0;
+        bar.classList.toggle('translate-y-full', !show);
+      }).observe(document.getElementById('heroCta') || hero);
+    }
+
     // Initialisierung beim Laden
     window.addEventListener('DOMContentLoaded', () => {
-      setRegion('DE');
+      setRegion(detectRegion());
       checkHashModal();
+      initStickyCta();
     });
   </script>
 </body>
