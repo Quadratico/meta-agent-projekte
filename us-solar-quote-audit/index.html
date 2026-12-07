@@ -7,60 +7,17 @@
   <meta name="description" content="Audit your US solar, battery, or heat pump quote PDF in ~15 minutes. Check 2026 $/W benchmarks, hidden loan dealer fees, lease escalators, Section 25D vs. 48E rules, and get 5 negotiation questions." />
   <meta name="google-site-verification" content="_25i280gBABb5yiPW9A_VfvE4E3pp2QDT2g5knUy2ks" />
 
-  <!-- Inter Font -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <meta name="theme-color" content="#0f172a" />
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml" />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:site_name" content="SolarQuoteAudit" />
+  <meta property="og:title" content="SolarQuoteAudit – Check your solar or heat pump quote before you sign" />
+  <meta property="og:description" content="Independent AI audit of your solar, battery or heat pump quote: 2026 $/W benchmarks, hidden dealer fees, scope gaps and 5 negotiation questions. $39 one-time." />
 
-  <!-- Tailwind CSS -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
-          },
-        }
-      }
-    };
-  </script>
-
-  <style>
-    /* Clean custom range sliders for desktop & touch */
-    input[type="range"] {
-      -webkit-appearance: none;
-      appearance: none;
-      height: 8px;
-      border-radius: 9999px;
-      background: #e2e8f0;
-      outline: none;
-    }
-    input[type="range"]::-webkit-slider-thumb {
-      -webkit-appearance: none;
-      appearance: none;
-      width: 22px;
-      height: 22px;
-      border-radius: 9999px;
-      background: #059669;
-      border: 3px solid #ffffff;
-      box-shadow: 0 2px 8px rgba(5, 150, 105, 0.35);
-      cursor: pointer;
-      transition: transform 0.15s ease;
-    }
-    input[type="range"]::-webkit-slider-thumb:hover {
-      transform: scale(1.1);
-    }
-    input[type="range"]::-moz-range-thumb {
-      width: 22px;
-      height: 22px;
-      border-radius: 9999px;
-      background: #059669;
-      border: 3px solid #ffffff;
-      box-shadow: 0 2px 8px rgba(5, 150, 105, 0.35);
-      cursor: pointer;
-    }
-  </style>
+  <!-- Self-hosted font + compiled CSS (no third-party requests, no cookies) -->
+  <link rel="preload" href="../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="../assets/site.css" />
 </head>
 <body class="bg-slate-50 text-slate-900 font-sans antialiased selection:bg-emerald-100 selection:text-emerald-900">
 
@@ -68,14 +25,14 @@
   <header class="sticky top-0 z-40 bg-white/85 backdrop-blur-md border-b border-slate-200/80">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
       <!-- Logo -->
-      <a href="#" class="flex items-center gap-2.5 group">
+      <a href="./" class="flex items-center gap-2.5 group" aria-label="SolarQuoteAudit US – back to top">
         <div class="w-9 h-9 rounded-xl bg-slate-900 flex items-center justify-center shadow-sm group-hover:bg-emerald-600 transition-colors">
           <svg class="w-5 h-5 text-emerald-400 group-hover:text-white transition-colors" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
           </svg>
         </div>
         <div class="leading-tight">
-          <span class="font-extrabold text-slate-900 tracking-tight text-base sm:text-lg block">SolarQuoteAudit <span class="text-emerald-600">US</span></span>
+          <span class="font-extrabold text-slate-900 tracking-tight text-base sm:text-lg block whitespace-nowrap">SolarQuoteAudit <span class="text-emerald-600">US</span></span>
           <span class="text-[11px] font-medium text-slate-500 hidden sm:block">Independent 2026 Quote Verification</span>
         </div>
       </a>
@@ -85,12 +42,13 @@
         <a href="#calculator" class="hover:text-slate-900 transition-colors">Benchmark Calculator</a>
         <a href="#sample" class="hover:text-slate-900 transition-colors">Sample Report</a>
         <a href="#how-it-works" class="hover:text-slate-900 transition-colors">How It Works</a>
+        <a href="#pricing" class="hover:text-slate-900 transition-colors">Pricing</a>
         <a href="#faq" class="hover:text-slate-900 transition-colors">FAQ</a>
       </nav>
 
       <!-- Header CTA -->
-      <button type="button" onclick="startCheckout()" class="inline-flex items-center gap-2 bg-slate-900 hover:bg-emerald-600 text-white text-sm font-semibold px-4 py-2.5 rounded-xl shadow-sm transition-all cursor-pointer">
-        <span>Audit My Quote</span>
+      <button type="button" onclick="startCheckout()" class="inline-flex items-center gap-2 whitespace-nowrap bg-slate-900 hover:bg-emerald-600 text-white text-sm font-semibold px-3.5 sm:px-4 py-2.5 rounded-xl shadow-sm transition-all cursor-pointer">
+        <span><span class="hidden sm:inline">Audit My Quote</span><span class="sm:hidden">Audit</span></span>
         <span class="bg-white/15 px-2 py-0.5 rounded-lg text-xs font-bold">$39</span>
       </button>
     </div>
@@ -104,7 +62,7 @@
       <!-- 2026 Market Context Pill -->
       <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white border border-slate-200 shadow-sm text-xs sm:text-sm font-semibold text-slate-700 mb-7">
         <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
-        <span>Updated for 2026 US Market Rules (Cash $/W, Dealer Fees &amp; Section 48E TPO)</span>
+        <span><span class="sm:hidden">Updated for 2026 US market rules</span><span class="hidden sm:inline">Updated for 2026 US Market Rules (Cash $/W, Dealer Fees &amp; Section 48E TPO)</span></span>
       </div>
 
       <!-- Main Headline (Clean, no underline under $30,000) -->
@@ -119,9 +77,9 @@
       </p>
 
       <!-- Primary & Secondary CTAs -->
-      <div class="mt-9 flex flex-col sm:flex-row items-center justify-center gap-3.5">
+      <div id="heroCta" class="mt-9 flex flex-col sm:flex-row items-center justify-center gap-3.5">
         <button type="button" onclick="startCheckout()" class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-base px-7 py-4 rounded-2xl shadow-lg shadow-emerald-600/20 transition-all cursor-pointer">
-          <span>Audit My Quote PDF ($39 One-Time)</span>
+          <span>Audit My Quote PDF · $39</span>
           <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
           </svg>
@@ -131,25 +89,27 @@
         </a>
       </div>
 
+      <p class="mt-4 text-xs sm:text-sm text-slate-500">One-time <strong class="text-slate-700">$39</strong> · no subscription · full refund if your PDF can't be processed</p>
+
       <!-- Trust Bar -->
       <div class="mt-10 pt-8 border-t border-slate-200/80 grid grid-cols-1 sm:grid-cols-3 gap-4 max-w-3xl mx-auto text-sm text-slate-600">
         <div class="flex items-center justify-center gap-2">
           <svg class="w-5 h-5 text-emerald-600 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
           </svg>
-          <span>100% Independent · Zero Installer Kickbacks</span>
+          <span>Independent · no installer kickbacks</span>
         </div>
         <div class="flex items-center justify-center gap-2">
           <svg class="w-5 h-5 text-emerald-600 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
           </svg>
-          <span>Full Report in ~15 Min · No Subscription</span>
+          <span>Full report in ~15 minutes</span>
         </div>
         <div class="flex items-center justify-center gap-2">
           <svg class="w-5 h-5 text-emerald-600 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
           </svg>
-          <span>We Never Sell Your Lead or Phone Number</span>
+          <span>We never sell your data</span>
         </div>
       </div>
     </div>
@@ -523,7 +483,7 @@
   </section>
 
   <!-- ==================== PRICING CTA BOX ==================== -->
-  <section class="py-12 sm:py-16">
+  <section id="pricing" class="py-12 sm:py-16 scroll-mt-16">
     <div class="max-w-4xl mx-auto px-4 sm:px-6">
       <div class="bg-slate-900 text-white rounded-3xl p-7 sm:p-12 shadow-2xl relative overflow-hidden">
         <div class="pointer-events-none absolute -top-24 -right-24 w-72 h-72 rounded-full bg-emerald-500/20 blur-3xl"></div>
@@ -541,6 +501,7 @@
               <li class="flex items-center gap-2.5"><span class="text-emerald-400 font-bold">✓</span> 2026 US $/W benchmarks &amp; Section 25D / 48E rule verification</li>
               <li class="flex items-center gap-2.5"><span class="text-emerald-400 font-bold">✓</span> Loan dealer fee, lease escalator &amp; MPU scope-gap check</li>
               <li class="flex items-center gap-2.5"><span class="text-emerald-400 font-bold">✓</span> 5 tailored negotiation questions ready to copy &amp; send</li>
+              <li class="flex items-center gap-2.5"><span class="text-emerald-400 font-bold">✓</span> Full refund if a technical issue prevents a valid report</li>
             </ul>
           </div>
 
@@ -563,6 +524,19 @@
     </div>
   </section>
 
+  <!-- ==================== ABOUT ==================== -->
+  <section id="about" class="pb-4 sm:pb-8">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6">
+      <div class="bg-white rounded-3xl border border-slate-200 p-6 sm:p-8">
+        <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 tracking-tight">Who is behind SolarQuoteAudit?</h2>
+        <p class="mt-2 text-sm sm:text-base text-slate-600 leading-relaxed">
+          SolarQuoteAudit is a small, independent service operated by Quadratico from Switzerland. We don't sell solar systems, we don't refer installers and we don't sell leads. You pay a flat fee, so the report works only for you.
+        </p>
+        <p class="mt-3 text-sm text-slate-600">Questions? <a href="#contact" class="text-emerald-700 font-semibold underline">Contact us</a></p>
+      </div>
+    </div>
+  </section>
+
   <!-- ==================== FAQ SECTION ==================== -->
   <section id="faq" class="py-14 sm:py-20">
     <div class="max-w-3xl mx-auto px-4 sm:px-6">
@@ -572,9 +546,19 @@
 
       <div class="space-y-3">
         <details class="group bg-white rounded-2xl border border-slate-200 p-5 open:shadow-sm transition-all">
-          <summary class="flex items-center justify-between font-semibold text-slate-900 cursor-pointer list-none">
+          <summary class="flex items-center justify-between gap-4 font-semibold text-slate-900 cursor-pointer list-none">
+            <span>What do I need to upload?</span>
+            <span class="text-slate-400 group-open:rotate-180 transition-transform" aria-hidden="true">▼</span>
+          </summary>
+          <p class="mt-3 text-sm text-slate-600 leading-relaxed">
+            Your installer's proposal as a PDF, ideally the original file you received by email. Clear scans work too. Each purchase covers one quote.
+          </p>
+        </details>
+
+        <details class="group bg-white rounded-2xl border border-slate-200 p-5 open:shadow-sm transition-all">
+          <summary class="flex items-center justify-between gap-4 font-semibold text-slate-900 cursor-pointer list-none">
             <span>Will you sell my email or share my quote with solar installers?</span>
-            <span class="text-slate-400 group-open:rotate-180 transition-transform">▼</span>
+            <span class="text-slate-400 group-open:rotate-180 transition-transform" aria-hidden="true">▼</span>
           </summary>
           <p class="mt-3 text-sm text-slate-600 leading-relaxed">
             Never. Unlike free "solar quote comparison" sites that make money by selling your phone number to 10 aggressive call centers, we charge a flat $39 fee so we work only for you. Your PDF is processed automatically solely to generate your report.
@@ -582,9 +566,9 @@
         </details>
 
         <details class="group bg-white rounded-2xl border border-slate-200 p-5 open:shadow-sm transition-all">
-          <summary class="flex items-center justify-between font-semibold text-slate-900 cursor-pointer list-none">
+          <summary class="flex items-center justify-between gap-4 font-semibold text-slate-900 cursor-pointer list-none">
             <span>Does this work for Leases, PPAs, Prepaid TPOs, and large 100 kWh battery quotes?</span>
-            <span class="text-slate-400 group-open:rotate-180 transition-transform">▼</span>
+            <span class="text-slate-400 group-open:rotate-180 transition-transform" aria-hidden="true">▼</span>
           </summary>
           <p class="mt-3 text-sm text-slate-600 leading-relaxed">
             Yes. Our AI audit handles cash quotes, solar loans, leases, PPAs, and prepaid TPO contracts — as well as large residential or off-grid battery setups (up to 100 kWh+) and combined solar + heat pump proposals. It specifically checks 2026 Section 25D vs. Section 48E rules, annual escalators, and buyout clauses.
@@ -592,9 +576,9 @@
         </details>
 
         <details class="group bg-white rounded-2xl border border-slate-200 p-5 open:shadow-sm transition-all">
-          <summary class="flex items-center justify-between font-semibold text-slate-900 cursor-pointer list-none">
+          <summary class="flex items-center justify-between gap-4 font-semibold text-slate-900 cursor-pointer list-none">
             <span>Wait — what happened to the 30% Federal Solar Tax Credit in 2026?</span>
-            <span class="text-slate-400 group-open:rotate-180 transition-transform">▼</span>
+            <span class="text-slate-400 group-open:rotate-180 transition-transform" aria-hidden="true">▼</span>
           </summary>
           <p class="mt-3 text-sm text-slate-600 leading-relaxed">
             Under 2025 federal legislation, the homeowner-claimed Section 25D residential credit ended for systems installed after December 31, 2025. However, commercial / third-party-owned (TPO) leases, PPAs, and prepaid leases can still access Section 48E credits through 2027 (and leased batteries longer). Our audit flags any quote that misstates 2026 credit eligibility.
@@ -602,9 +586,9 @@
         </details>
 
         <details class="group bg-white rounded-2xl border border-slate-200 p-5 open:shadow-sm transition-all">
-          <summary class="flex items-center justify-between font-semibold text-slate-900 cursor-pointer list-none">
+          <summary class="flex items-center justify-between gap-4 font-semibold text-slate-900 cursor-pointer list-none">
             <span>Does this replace a licensed electrician, engineer, or attorney?</span>
-            <span class="text-slate-400 group-open:rotate-180 transition-transform">▼</span>
+            <span class="text-slate-400 group-open:rotate-180 transition-transform" aria-hidden="true">▼</span>
           </summary>
           <p class="mt-3 text-sm text-slate-600 leading-relaxed">
             No. SolarQuoteAudit US provides an automated AI-assisted plausibility and market-benchmark review for educational and informational purposes. Because automated PDF parsing can occasionally misread complex scans, always verify all numbers directly against your original proposal before signing.
@@ -612,9 +596,9 @@
         </details>
 
         <details class="group bg-white rounded-2xl border border-slate-200 p-5 open:shadow-sm transition-all">
-          <summary class="flex items-center justify-between font-semibold text-slate-900 cursor-pointer list-none">
+          <summary class="flex items-center justify-between gap-4 font-semibold text-slate-900 cursor-pointer list-none">
             <span>What if my PDF scan is unreadable or fails to process?</span>
-            <span class="text-slate-400 group-open:rotate-180 transition-transform">▼</span>
+            <span class="text-slate-400 group-open:rotate-180 transition-transform" aria-hidden="true">▼</span>
           </summary>
           <p class="mt-3 text-sm text-slate-600 leading-relaxed">
             Just reply to your report email or contact us within 7 days. If a technical error or unreadable PDF prevented a valid analysis, we will gladly re-run it or issue a full refund.
@@ -625,19 +609,27 @@
   </section>
 
   <!-- ==================== FOOTER ==================== -->
-  <footer class="bg-white border-t border-slate-200 py-10">
+  <footer class="bg-white border-t border-slate-200 pt-10 pb-28 md:pb-10">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col md:flex-row items-center justify-between gap-6 text-sm text-slate-500">
-      <div>
-        <span class="font-bold text-slate-800">SolarQuoteAudit US</span> · Operated by Quadratico
-        <p class="text-xs text-slate-400 mt-1">Independent AI informational tool · Not legal, tax, financial, or licensed engineering advice.</p>
+      <div class="text-center md:text-left">
+        <span class="font-bold text-slate-800">SolarQuoteAudit US</span> · Operated by Quadratico, Switzerland
+        <p class="text-xs text-slate-400 mt-1">Independent AI informational tool · Not legal, tax, financial, or licensed engineering advice · © 2026</p>
       </div>
-      <div class="flex flex-wrap items-center justify-center gap-5 font-medium">
-        <button type="button" onclick="openModal('terms')" class="hover:text-slate-900 transition-colors cursor-pointer">Terms of Service</button>
-        <button type="button" onclick="openModal('privacy')" class="hover:text-slate-900 transition-colors cursor-pointer">Privacy Policy</button>
-        <button type="button" onclick="openModal('contact')" class="hover:text-slate-900 transition-colors cursor-pointer">Contact &amp; Operator</button>
-      </div>
+      <nav class="flex flex-wrap items-center justify-center gap-x-5 gap-y-2 font-medium" aria-label="Legal">
+        <a href="#terms" class="hover:text-slate-900 transition-colors">Terms of Service</a>
+        <a href="#privacy" class="hover:text-slate-900 transition-colors">Privacy Policy</a>
+        <a href="#contact" class="hover:text-slate-900 transition-colors">Contact &amp; Operator</a>
+        <a href="../photovoltaik-waermepumpen-angebots-auditor/" class="hover:text-slate-900 transition-colors">DE/AT/CH-Version</a>
+      </nav>
     </div>
   </footer>
+
+  <!-- ==================== MOBILE STICKY CTA ==================== -->
+  <div id="stickyCta" class="md:hidden fixed bottom-0 inset-x-0 z-30 bg-white/95 backdrop-blur border-t border-slate-200 px-4 py-3 translate-y-full transition-transform duration-300" style="padding-bottom:max(0.75rem, env(safe-area-inset-bottom))">
+    <button type="button" onclick="startCheckout()" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-3.5 rounded-2xl shadow-md cursor-pointer">
+      Audit my quote · $39
+    </button>
+  </div>
 
   <!-- ==================== LEGAL & NOTICE MODALS ==================== -->
   <div id="modalBackdrop" onclick="closeModalOnBackdrop(event)" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
@@ -857,8 +849,10 @@
           <p><strong>3. No Lead Selling</strong><br />
           We do <strong>not</strong> sell, rent, or share your contact details or proposals with solar installers, HVAC contractors, lead aggregators, or marketing networks.</p>
           <p><strong>4. Service Providers</strong><br />
-          Payments and tax compliance are processed securely by Stripe. Automated PDF analysis is performed via encrypted API infrastructure (Google Gemini API and cloud workflow hosting on Railway/n8n) strictly for generating your report. Only anonymized summary metrics (date, state, rating category) are logged internally for quality control.</p>
-          <p><strong>5. Data Deletion Requests</strong><br />
+          Payments and tax compliance are processed securely by Stripe. Automated PDF analysis is performed via encrypted API infrastructure (Google Gemini API and cloud workflow hosting on Railway/n8n) strictly for generating your report. Reports are delivered by email via Google Gmail. This website is hosted by Cloudflare, which processes technically necessary connection data (such as IP address and time of access) to deliver the site and protect it from abuse. Only summary metrics (date, state, rating category) are logged internally for quality control.</p>
+          <p><strong>5. Cookies &amp; Tracking</strong><br />
+          This website uses no cookies, no analytics and no advertising trackers. Fonts are served locally.</p>
+          <p><strong>6. Your Rights</strong><br />
           You may request access to or deletion of your personal data at any time by emailing raffaele.boschi@gmail.com.</p>
         `
       },
@@ -890,6 +884,10 @@
     function closeModal() {
       document.getElementById('modalBackdrop').classList.add('hidden');
       document.body.style.overflow = '';
+      const hash = window.location.hash.replace('#', '').toLowerCase();
+      if (MODAL_CONTENT[hash] && history.replaceState) {
+        history.replaceState(null, '', window.location.pathname + window.location.search);
+      }
     }
 
     function closeModalOnBackdrop(event) {
@@ -906,9 +904,21 @@
     }
     window.addEventListener('hashchange', checkHashModal);
 
+    // Mobile: show the bottom buy bar once the hero buttons are scrolled past
+    function initStickyCta() {
+      const bar = document.getElementById('stickyCta');
+      const target = document.getElementById('heroCta');
+      if (!bar || !target || !('IntersectionObserver' in window)) return;
+      new IntersectionObserver(([entry]) => {
+        const show = !entry.isIntersecting && entry.boundingClientRect.top < 0;
+        bar.classList.toggle('translate-y-full', !show);
+      }).observe(target);
+    }
+
     window.addEventListener('DOMContentLoaded', () => {
       updateCalc();
       checkHashModal();
+      initStickyCta();
     });
   </script>
 </body>
