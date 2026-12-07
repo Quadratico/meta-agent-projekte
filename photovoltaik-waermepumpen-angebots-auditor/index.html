@@ -655,7 +655,7 @@
   <!-- ==================== JAVASCRIPT LOGIK ==================== -->
   <script>
     // =========================================================================
-    // 1. STRIPE-ZAHLUNGSLINKS (Hier deine beiden echten buy.stripe.com Links eintragen!)
+    // 1. STRIPE-ZAHLUNGSLINKS (live)
     // =========================================================================
     const STRIPE_CHECKOUT_URL_EUR = "https://buy.stripe.com/fZu6oA4PXgqQbJC4E91sQ00";
     const STRIPE_CHECKOUT_URL_CH  = "https://buy.stripe.com/7sYbIUbelgqQ7tm9Yt1sQ01";
@@ -895,10 +895,6 @@
     // =========================================================================
     function startCheckout() {
       const targetUrl = currentRegion === 'CH' ? STRIPE_CHECKOUT_URL_CH : STRIPE_CHECKOUT_URL_EUR;
-      if (!targetUrl || targetUrl.includes('DEIN_EUR_LINK') || targetUrl.includes('DEIN_CHF_LINK')) {
-        openModal('checkoutHinweis');
-        return;
-      }
       window.location.href = targetUrl;
     }
 
@@ -969,13 +965,6 @@
           <p><strong>Vorzeitiges Erlöschen des Widerrufsrechts bei digitalen Inhalten (§ 356 Abs. 5 BGB / § 18 Abs. 1 Z 11 FAGG)</strong><br />
           Da es sich bei dem SolarAudit-Prüfbericht um einen nicht auf einem körperlichen Datenträger befindlichen digitalen Inhalt handelt, der unmittelbar nach dem PDF-Upload vollautomatisiert für Sie erstellt wird, <strong>erlischt Ihr Widerrufsrecht vorzeitig</strong>, sobald Sie ausdrücklich zugestimmt haben, dass wir vor Ablauf der Widerrufsfrist mit der Ausführung beginnen, und Ihre Kenntnis davon bestätigt haben, dass Sie durch diese Zustimmung mit Beginn bzw. vollständiger Erstellung Ihr Widerrufsrecht verlieren.</p>
           <p><strong>Kulanz-Hinweis:</strong> Sollte Ihr PDF technisch einmal nicht lesbar sein oder eine offensichtliche Fehlauswertung entstehen, schreiben Sie uns einfach kurz per E-Mail – wir prüfen den Fall unkompliziert und erstatten den Betrag bei technischen Fehlern aus Kulanz zurück.</p>
-        `
-      },
-      checkoutHinweis: {
-        title: 'Stripe-Checkout noch nicht verknüpft',
-        html: `
-          <p>Die Website ist startklar – es fehlt nur noch das Eintragen deiner beiden fertigen <strong>Stripe Payment Links</strong> (<code>https://buy.stripe.com/...</code>) ganz unten im <code>&lt;script&gt;</code>-Bereich dieser Datei.</p>
-          <p class="text-xs text-slate-500">Sobald <code>STRIPE_CHECKOUT_URL_EUR</code> und <code>STRIPE_CHECKOUT_URL_CH</code> eingetragen sind, öffnet dieser Button direkt deine Live-Kasse.</p>
         `
       }
     };
