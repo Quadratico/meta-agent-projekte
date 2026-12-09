@@ -13,6 +13,22 @@
   <meta property="og:description" content="Unabhängiger KI-Check für Photovoltaik- und Wärmepumpen-Offerten. DACH und USA." />
   <link rel="preload" href="assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="assets/site.css" />
+  <link rel="alternate" hreflang="de" href="https://solaraudit-check.com/photovoltaik-waermepumpen-angebots-auditor/" />
+  <link rel="alternate" hreflang="en-us" href="https://solaraudit-check.com/us-solar-quote-audit/" />
+  <link rel="alternate" hreflang="x-default" href="https://solaraudit-check.com/" />
+  <script>
+    // Besucher mit englischer Browsersprache direkt auf die US-Seite leiten.
+    // Nicht bei Suchmaschinen-Bots, nicht wenn man von einer eigenen Seite zurueckkommt, nicht mit ?stay.
+    (function () {
+      try {
+        if (/bot|crawl|spider|slurp|lighthouse|headless/i.test(navigator.userAgent)) return;
+        if (location.search.indexOf('stay') !== -1) return;
+        if (document.referrer && document.referrer.indexOf(location.host) !== -1) return;
+        var lang = ((navigator.languages && navigator.languages[0]) || navigator.language || '').toLowerCase();
+        if (lang.indexOf('en') === 0) location.replace('us-solar-quote-audit/');
+      } catch (e) {}
+    })();
+  </script>
 </head>
 <body class="bg-slate-50 text-slate-900 font-sans antialiased min-h-screen flex flex-col">
   <div class="pointer-events-none fixed inset-0 -z-10 bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-emerald-100/70 via-slate-50 to-slate-50"></div>
