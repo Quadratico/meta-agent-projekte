@@ -31,7 +31,7 @@
     <section class="bg-slate-900 text-white relative overflow-hidden">
       <div class="pointer-events-none absolute -top-32 -right-32 w-96 h-96 rounded-full bg-sky-500/20 blur-3xl"></div>
       <div class="max-w-5xl mx-auto px-4 sm:px-6 py-14 sm:py-20 relative">
-        <span class="inline-block text-xs font-bold uppercase tracking-wider text-amber-300 bg-amber-400/10 border border-amber-300/30 px-3 py-1 rounded-full">Ab 01.01.2027 zahlt die Kasse weniger</span>
+        <span class="inline-block text-xs font-bold uppercase tracking-wider text-amber-300 bg-amber-400/10 border border-amber-300/30 px-3 py-1 rounded-full"><span id="countdown">Ab 01.01.2027 zahlt die Kasse weniger</span></span>
         <h1 class="mt-5 text-3xl sm:text-5xl font-extrabold tracking-tight leading-tight max-w-3xl">Heil- und Kostenplan für Zahnersatz prüfen lassen, bevor Sie zahlen</h1>
         <p class="mt-5 text-slate-300 sm:text-lg leading-relaxed max-w-2xl">Laden Sie Ihren Kostenplan hoch. Wir rechnen den Kassenzuschuss mit der <strong class="text-white">amtlichen Festzuschuss-Tabelle</strong> nach, ordnen Ihren Eigenanteil ein und sagen Ihnen, welche Fragen Sie der Praxis stellen sollten. Ihr Prüfbericht kommt in wenigen Minuten als PDF.</p>
         <div class="mt-8 flex flex-col sm:flex-row gap-3 sm:items-center">
@@ -43,6 +43,7 @@
           <li class="flex gap-2"><span class="text-sky-400 font-extrabold">✓</span> GOZ-Faktoren und Laborkosten geprüft</li>
           <li class="flex gap-2"><span class="text-sky-400 font-extrabold">✓</span> Keine Anrufe, kein Abo, kein Zahnarztwechsel</li>
         </ul>
+        <p class="mt-5 text-sm text-slate-400"><a href="#muster" class="underline decoration-slate-500 hover:text-white">Muster-Prüfbericht ansehen</a>, damit Sie wissen, was Sie bekommen.</p>
       </div>
     </section>
 
@@ -93,6 +94,13 @@
           <div class="rounded-2xl bg-rose-50 border border-rose-200 p-4"><div class="text-xs font-bold uppercase text-rose-700">Sie zahlen mehr</div><div id="rDiff" class="mt-1 text-2xl font-extrabold text-rose-700">–</div></div>
         </div>
         <p class="mt-4 text-xs text-slate-500">Quelle: Festzuschuss-Beträge ab 01.01.2026 (G-BA / GKV-Spitzenverband), Regelversorgungsbetrag × Prozentsatz. Ihr tatsächlicher Zuschuss hängt von den Befunden in Ihrem Plan ab. Genau rechnet der Kostenplan-Check.</p>
+        <div class="mt-6 rounded-2xl bg-slate-900 text-white p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center gap-4 justify-between">
+          <div>
+            <div class="font-extrabold text-lg">Sie haben schon einen Kostenplan?</div>
+            <p class="mt-1 text-sm text-slate-300">Wir rechnen Ihren echten Plan Befund für Befund nach und sagen Ihnen, was Sie vor der Bewilligung klären sollten. <span id="countdownKurz"></span></p>
+          </div>
+          <a href="#kaufen" class="shrink-0 inline-flex justify-center items-center gap-2 bg-sky-500 hover:bg-sky-400 text-slate-950 font-extrabold py-3.5 px-6 rounded-xl shadow-lg transition-all">Meinen Plan prüfen · 39 €</a>
+        </div>
       </div>
     </section>
 
@@ -117,6 +125,25 @@
       </ul>
     </section>
 
+    <section id="muster" class="scroll-mt-20 max-w-5xl mx-auto px-4 sm:px-6 pb-14">
+      <div class="bg-white border border-slate-200 rounded-3xl p-6 sm:p-8 shadow-sm grid sm:grid-cols-5 gap-6 items-center">
+        <div class="sm:col-span-3">
+          <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight">So sieht Ihr Bericht aus</h2>
+          <p class="mt-3 text-slate-600 leading-relaxed">Ein echter Beispielbericht (5 Seiten) zu einem Muster-Kostenplan mit drei Kronen: Festzuschuss nachgerechnet, Ampel-Einordnung, die Folgen der Senkung 2027 und fünf Rückfragen an die Praxis zum Kopieren.</p>
+          <a href="/muster-pruefbericht.pdf" target="_blank" rel="noopener" class="mt-5 inline-flex items-center gap-2 bg-slate-900 hover:bg-sky-600 text-white font-semibold py-3 px-5 rounded-xl transition-all">Muster-Bericht öffnen (PDF)</a>
+        </div>
+        <div class="sm:col-span-2 rounded-2xl border border-amber-200 bg-amber-50 p-5 text-sm">
+          <div class="text-xs font-bold uppercase tracking-wider text-amber-700">Auszug aus dem Muster</div>
+          <div class="mt-2 font-extrabold text-slate-900">Einordnung: GELB, Klärungsbedarf vor Behandlungsbeginn</div>
+          <ul class="mt-3 space-y-1.5 text-slate-700">
+            <li>✓ Festzuschuss 930,72 € nachgerechnet: stimmt</li>
+            <li>! Faktor 3,5 ohne schriftliche Begründung</li>
+            <li>! Plan noch nicht eingereicht: ab 2027 rund 10 Prozentpunkte weniger Zuschuss</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
     <section id="kaufen" class="scroll-mt-20 max-w-5xl mx-auto px-4 sm:px-6 pb-14">
       <div class="bg-slate-900 text-white rounded-3xl p-7 sm:p-10 shadow-xl relative overflow-hidden">
         <div class="pointer-events-none absolute -bottom-24 -left-24 w-72 h-72 rounded-full bg-sky-500/20 blur-3xl"></div>
@@ -126,6 +153,7 @@
             <p class="mt-3 text-slate-300">Einmalig, ohne Abo. Für gesetzlich Versicherte in Deutschland.</p>
             <div class="mt-5 text-5xl font-extrabold">39 €</div>
             <p class="mt-1 text-sm text-slate-400">inkl. MwSt. · Quittung per E-Mail</p>
+            <p class="mt-4 text-sm text-slate-300 leading-relaxed">Zum Vergleich: Der Eigenanteil für Kronen, Brücken oder Implantate liegt oft bei 1.000 bis 5.000 €. Eine einzige geklärte Position oder eine rechtzeitige Bewilligung vor dem 1. Januar spart meist ein Vielfaches des Preises.</p>
           </div>
           <div>
             <a href="https://buy.stripe.com/28E5kwdmtfmM9Bu0nT1sQ06" class="flex justify-center items-center gap-2 bg-sky-500 hover:bg-sky-400 text-slate-950 font-extrabold py-4 px-7 rounded-xl shadow-lg transition-all">Jetzt bezahlen und Plan hochladen →</a>
@@ -195,6 +223,15 @@
     }
     ['rVersorgung', 'rAnzahl', 'rBonus'].forEach(id => document.getElementById(id).addEventListener('change', rechnen));
     rechnen();
+
+    // Countdown bis zur Zuschuss-Senkung (Stichtag = Bewilligung durch die Kasse)
+    (function () {
+      const tage = Math.ceil((new Date('2027-01-01T00:00:00+01:00') - new Date()) / 86400000);
+      if (tage < 1) return;
+      const t = tage === 1 ? 'Noch 1 Tag' : 'Noch ' + tage + ' Tage';
+      document.getElementById('countdown').textContent = t + ': ab 01.01.2027 zahlt die Kasse weniger';
+      document.getElementById('countdownKurz').textContent = t + ' bis zur Zuschuss-Senkung.';
+    })();
 
     const MAIL = '<a href="mailto:info@zahnplan-check.com" class="underline">info@zahnplan-check.com</a>';
     const MODAL_CONTENT = {

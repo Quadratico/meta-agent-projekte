@@ -7,6 +7,7 @@ const ZAHN_PFAD = '/zahnersatz-kostenplan-check/';
 const ZAHN_ROBOTS = `User-agent: *\nAllow: /\n\nSitemap: https://${ZAHN_HOST}/sitemap.xml\n`;
 // Seiten der Zahn-Domain (liegen im Repo unter /zahnersatz-kostenplan-check/<pfad>/)
 const ZAHN_SEITEN = ['', 'festzuschuss-2027/', 'heil-und-kostenplan-pruefen/', 'goz-steigerungsfaktor/'];
+// muster-pruefbericht.pdf wird über die normale Pfadabbildung ausgeliefert
 const ZAHN_SITEMAP = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n` +
   ZAHN_SEITEN.map(s => `  <url><loc>https://${ZAHN_HOST}/${s}</loc><lastmod>2026-12-07</lastmod></url>\n`).join('') + `</urlset>\n`;
 
