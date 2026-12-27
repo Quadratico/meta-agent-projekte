@@ -5,11 +5,16 @@ const ZAHN_HOST = 'zahnplan-check.com';
 const ZAHN_PFAD = '/zahnersatz-kostenplan-check/';
 
 const ZAHN_ROBOTS = `User-agent: *\nAllow: /\n\nSitemap: https://${ZAHN_HOST}/sitemap.xml\n`;
-// Seiten der Zahn-Domain (liegen im Repo unter /zahnersatz-kostenplan-check/<pfad>/)
-const ZAHN_SEITEN = ['', 'festzuschuss-2027/', 'heil-und-kostenplan-pruefen/', 'goz-steigerungsfaktor/'];
+// Seiten der Zahn-Domain mit Datum der letzten Änderung (liegen im Repo unter /zahnersatz-kostenplan-check/<pfad>/)
+const ZAHN_SEITEN = {
+  '': '2026-12-27',
+  'festzuschuss-2027/': '2026-12-27',
+  'heil-und-kostenplan-pruefen/': '2026-12-27',
+  'goz-steigerungsfaktor/': '2026-12-07'
+};
 // muster-pruefbericht.pdf wird über die normale Pfadabbildung ausgeliefert
 const ZAHN_SITEMAP = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n` +
-  ZAHN_SEITEN.map(s => `  <url><loc>https://${ZAHN_HOST}/${s}</loc><lastmod>2026-12-07</lastmod></url>\n`).join('') + `</urlset>\n`;
+  Object.entries(ZAHN_SEITEN).map(([s, stand]) => `  <url><loc>https://${ZAHN_HOST}/${s}</loc><lastmod>${stand}</lastmod></url>\n`).join('') + `</urlset>\n`;
 
 export default {
   async fetch(request, env) {
