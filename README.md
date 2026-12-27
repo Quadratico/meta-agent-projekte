@@ -8,3 +8,9 @@
 - `assets/` – kompiliertes CSS, lokale Schrift (Inter), Favicon. Keine externen Dienste, keine Cookies.
 - `src/` – Quelle für `assets/site.css`. Neu bauen, wenn neue Tailwind-Klassen dazukommen:
   `npx tailwindcss@3.4.17 -c src/tailwind.config.js -i src/site.src.css -o assets/site.css --minify`
+
+## Zahnplan-Check (zahnplan-check.com)
+
+- `zahnersatz-kostenplan-check/` – Startseite mit Gratis-Rechner, Muster-Bericht und Ratgeber-Seiten. `src/worker.js` liefert den Ordner unter zahnplan-check.com aus und enthält die Sitemap (Datum bei Änderungen anpassen).
+- `src/zahn_ratgeber.py` – erzeugt die Ratgeber-Seiten: `python3 src/zahn_ratgeber.py`
+- `src/festzuschuesse.csv` – amtliche Festzuschüsse je Jahr und Befund (G-BA). Der G-BA beschließt neue Beträge meist im Dezember. Dann ergänzen: diese Datei, den Rechner in `zahnersatz-kostenplan-check/index.html` und die n8n-Tabelle „ZahnCheck_Festzuschuesse_nach_Jahr“ (dort nur 48 Zeilen mit dem neuen Jahr anfügen).
