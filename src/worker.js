@@ -1,6 +1,8 @@
 // Cloudflare Worker: liefert die statischen Seiten aus und trennt die beiden Marken.
 // - solaraudit-check.com: SolarAudit wie bisher; die alte Zahn-Adresse leitet auf zahnplan-check.com um.
 // - zahnplan-check.com: nur der Zahnersatz-Kostenplan-Check (Startseite = Verkaufsseite).
+// - Nebenadressen (www, workers.dev, http) leiten auf die Hauptadresse um.
+const SOLAR_HOST = 'solaraudit-check.com';
 const ZAHN_HOST = 'zahnplan-check.com';
 const ZAHN_PFAD = '/zahnersatz-kostenplan-check/';
 
@@ -16,14 +18,26 @@ const ZAHN_SEITEN = {
 const ZAHN_SITEMAP = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n` +
   Object.entries(ZAHN_SEITEN).map(([s, stand]) => `  <url><loc>https://${ZAHN_HOST}/${s}</loc><lastmod>${stand}</lastmod></url>\n`).join('') + `</urlset>\n`;
 
+// Hauptadresse zu einem Host, sonst null. Ist dieselbe Seite unter mehreren Adressen erreichbar,
+// meldet Google sie als Duplikat und zeigt womöglich die falsche Adresse in der Suche.
+function hauptadresse(host) {
+  if (host === ZAHN_HOST || host === 'www.' + ZAHN_HOST) return ZAHN_HOST;
+  if (host === SOLAR_HOST || host === 'www.' + SOLAR_HOST) return SOLAR_HOST;
+  // Technische Cloudflare-Adresse. Vorschau-Adressen (<id>-solaraudit.<konto>.workers.dev) bleiben erreichbar.
+  if (/^solaraudit\.[^.]+\.workers\.dev$/.test(host)) return SOLAR_HOST;
+  return null;
+}
+
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
     const host = url.hostname.toLowerCase();
 
-    if (host === 'www.' + ZAHN_HOST) {
-      url.hostname = ZAHN_HOST;
-      return Response.redirect(url.toString(), 301);
+    const haupt = hauptadresse(host);
+    // x-forwarded-proto setzt Cloudflare selbst. Beim lokalen Testen (wrangler dev) fehlt es, dort bleibt http erlaubt.
+    const perHttp = request.headers.get('x-forwarded-proto') === 'http';
+    if (haupt && (host !== haupt || perHttp)) {
+      return Response.redirect(`https://${haupt}${url.pathname}${url.search}`, 301);
     }
 
     if (host === ZAHN_HOST) {
